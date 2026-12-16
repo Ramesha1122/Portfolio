@@ -33,7 +33,7 @@ const PROJECTS: Project[] = [
     category: "UI/UX DESIGN",
     industry: "Career & Community",
     type: "UX Case Study & App",
-    image: "/projects/failhub-cover.jpg",
+    image: "/projects/failhub-cover.png",
     href: "/work/failhub",
   },
   {

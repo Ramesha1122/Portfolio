@@ -1,92 +1,22 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useRef } from "react";
 import Link from "next/link";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import {
-  motion,
-  AnimatePresence,
-  useMotionValue,
-  useSpring,
-} from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+  ArrowUpRight,
+  Download,
+  ArrowRight,
+  Code2,
+  Sparkles,
+} from "lucide-react";
 
-type Category = "ALL" | "UI/UX DESIGN" | "GRAPHIC DESIGN" | "FRONTEND & CODE";
-
-interface Project {
-  id: string;
-  title: string;
-  subtitle: string;
-  year: string;
-  category: Exclude<Category, "ALL">;
-  industry: string;
-  type: string;
-  image: string;
-  href: string;
-}
-
-const PROJECTS: Project[] = [
-  {
-    id: "failhub",
-    title: "FAILHUB",
-    subtitle: "A Safe Space for Professional Failures",
-    year: "2026",
-    category: "UI/UX DESIGN",
-    industry: "Career & Community",
-    type: "UX Case Study & App",
-    image: "/projects/failhub-cover.png",
-    href: "/work/failhub",
-  },
-  {
-    id: "skynova",
-    title: "SKYNOVA DRONE",
-    subtitle: "Autonomous Aerial Solutions Platform",
-    year: "2026",
-    category: "UI/UX DESIGN",
-    industry: "Autonomous Tech",
-    type: "Web UI/UX Design",
-    image: "/projects/skynova-cover.png",
-    href: "/work/skynova",
-  },
-  {
-    id: "japolic",
-    title: "JAPOLIC",
-    subtitle: "Brand Direction & Product UI System",
-    year: "2026",
-    category: "UI/UX DESIGN",
-    industry: "Consumer Brand",
-    type: "Brand & Product UI",
-    image: "/projects/japolic-cover.png",
-    href: "https://www.behance.net/hiruniramesha",
-  },
-  {
-    id: "portfolio-v1",
-    title: "DESIGN ENGINEER PORTFOLIO",
-    subtitle: "Design-to-Code Personal Web System",
-    year: "2026",
-    category: "FRONTEND & CODE",
-    industry: "Design Engineering",
-    type: "Next.js & Tailwind",
-    image: "/projects/portfolio-cover.png",
-    href: "https://github.com/Ramesha1122",
-  },
-  {
-    id: "brand-packaging",
-    title: "LOGO & PACKAGING SUITE",
-    subtitle: "Vector Identity & Print-Ready Packaging",
-    year: "2026",
-    category: "GRAPHIC DESIGN",
-    industry: "Print & Branding",
-    type: "Adobe Illustrator",
-    image: "/projects/graphic-packaging-cover.png",
-    href: "https://www.behance.net/hiruniramesha",
-  },
-];
-
-const CATEGORIES: Category[] = [
-  "ALL",
-  "UI/UX DESIGN",
-  "GRAPHIC DESIGN",
-  "FRONTEND & CODE",
+const SKILLS_TICKER = [
+  "01. UI/UX Design",
+  "02. Graphic & Brand Identity",
+  "03. Frontend Web Engineering",
+  "04. Mobile App Development",
+  "05. Design Systems & Prototyping",
 ];
 
 function MaskedLine({
@@ -155,506 +85,353 @@ function Magnetic({
   );
 }
 
-function ScrollReveal({
-  children,
-  delay = 0,
-  className = "",
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) {
+export default function HomePage() {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 26 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{
-        duration: 0.7,
-        delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-export default function WorkPage() {
-  const [activeCategory, setActiveCategory] = useState<Category>("ALL");
-
-  const filteredProjects =
-    activeCategory === "ALL"
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.category === activeCategory);
-
-  const featuredProject = filteredProjects[0];
-  const splitRowProjects = filteredProjects.slice(1, 3);
-  const gridProjects = filteredProjects.slice(3);
-
-  return (
-    <div className="min-h-screen bg-white text-[#111111] selection:bg-[#003366] selection:text-white flex flex-col justify-between overflow-x-hidden">
-      {/* Top Container */}
-      <motion.header
-        initial={{ opacity: 0, y: -12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full max-w-[1440px] mx-auto px-8 md:px-14"
-      >
-        {/* Top Social Bar */}
-        <div className="border-b border-gray-100 py-3.5 flex items-center gap-6 text-gray-400">
-          <a
-            href="https://www.linkedin.com/in/hiruni-ramesha/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="font-bold text-[15px] leading-none tracking-tight hover:text-[#003366] hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
-          >
-            in
-          </a>
-
-          <a
-            href="https://www.behance.net/hiruniramesha"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Behance"
-            className="font-bold text-[15px] leading-none tracking-tight hover:text-[#003366] hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
-          >
-            Bē
-          </a>
-
-          <a
-            href="https://dribbble.com/Hiru2001"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Dribbble"
-            className="hover:text-[#003366] hover:-translate-y-0.5 active:scale-95 transition-all duration-200 flex items-center"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="w-[18px] h-[18px]"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="10" />
-              <path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94" />
-              <path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32" />
-              <path d="M8.56 2.75c4.37 6 6 9.42 8 17.72" />
-            </svg>
-          </a>
-
-          <a
-            href="https://github.com/Ramesha1122"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="hover:text-[#003366] hover:-translate-y-0.5 active:scale-95 transition-all duration-200 flex items-center"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="w-[18px] h-[18px]"
-              aria-hidden="true"
-            >
-              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-              <path d="M9 18c-4.51 2-5-2-7-2" />
-            </svg>
-          </a>
-        </div>
-
-        {/* Main Navigation */}
-        <div className="py-5 flex items-center justify-between">
-          <Magnetic strength={0.2}>
-            <Link
-              href="/"
-              className="text-[20px] font-bold tracking-[-0.02em] text-[#003366] hover:opacity-80 active:scale-[0.98] transition-all duration-200 inline-block"
-            >
-              Hiruni Ramesha
-            </Link>
-          </Magnetic>
-
-          <nav className="flex items-center gap-10 md:gap-14 text-[17px] text-gray-500 font-normal">
-            <Magnetic strength={0.25}>
-              <Link
-                href="/work"
-                className="text-[#003366] font-semibold relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-[#003366] after:rounded-full inline-block"
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#F7FAFC] text-[#111111] selection:bg-[#003366] selection:text-white flex flex-col justify-between overflow-x-hidden">
+      {/* Top Navbar + Hero Wrapper */}
+      <div className="flex-1 min-h-0 flex flex-col justify-between">
+        {/* Header Matching Work Page Spacing & Alignment */}
+        <motion.header
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="w-full max-w-[1440px] mx-auto px-8 md:px-14 shrink-0"
+        >
+          {/* Top Social + Location Bar */}
+          <div className="border-b border-gray-200/70 py-3.5 flex items-center justify-between text-xs text-gray-500">
+            <div className="flex items-center gap-6 text-gray-400">
+              <a
+                href="https://www.linkedin.com/in/hiruni-ramesha/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="font-bold text-[15px] leading-none tracking-tight hover:text-[#003366] hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
               >
-                Work
-              </Link>
-            </Magnetic>
-            <Magnetic strength={0.25}>
-              <Link
-                href="/about"
-                className="hover:text-[#003366] active:scale-95 transition-all duration-200 inline-block"
+                in
+              </a>
+
+              <a
+                href="https://www.behance.net/hiruniramesha"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Behance"
+                className="font-bold text-[15px] leading-none tracking-tight hover:text-[#003366] hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
               >
-                About
-              </Link>
-            </Magnetic>
-            <Magnetic strength={0.25}>
-              <Link
-                href="/contact"
-                className="hover:text-[#003366] active:scale-95 transition-all duration-200 inline-block"
+                Bē
+              </a>
+
+              <a
+                href="https://dribbble.com/Hiru2001"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Dribbble"
+                className="hover:text-[#003366] hover:-translate-y-0.5 active:scale-95 transition-all duration-200 flex items-center"
               >
-                Contact
-              </Link>
-            </Magnetic>
-          </nav>
-        </div>
-
-        {/* Page Title & Tagline */}
-        <div className="pt-8 pb-12">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.55,
-              delay: 0.05,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="inline-flex items-center gap-2 mb-3"
-          >
-            <span className="w-2 h-2 rounded-full bg-[#003366] animate-pulse" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#003366]">
-              SELECTED PROJECTS
-            </span>
-          </motion.div>
-
-          <h1 className="text-5xl sm:text-6xl lg:text-[64px] font-bold tracking-[-0.04em] leading-none text-[#111111]">
-            <MaskedLine delay={0.1}>
-              Work<span className="text-[#003366]">.</span>
-            </MaskedLine>
-          </h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.65,
-              delay: 0.22,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="mt-4 text-[15px] sm:text-[16px] leading-[1.6] text-gray-500 max-w-[460px]"
-          >
-            <strong className="font-semibold text-[#111111]">
-              Design Engineer
-            </strong>{" "}
-            (UI/UX &amp; Frontend) In Sri Lanka. Turning Complex Challenges Into
-            Simple Digital Solutions.
-          </motion.p>
-        </div>
-      </motion.header>
-
-      {/* Main Editorial Showcase */}
-      <main className="w-full bg-[#FAFAFA] border-t border-gray-200">
-        <div className="w-full max-w-[1440px] mx-auto px-8 md:px-14 pt-8 pb-20">
-          {/* Interactive Category Filter Bar */}
-          <div className="flex flex-wrap items-center gap-6 sm:gap-8 pb-8">
-            {CATEGORIES.map((category) => {
-              const isActive = activeCategory === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setActiveCategory(category)}
-                  className={`relative text-[12px] font-bold uppercase tracking-[0.12em] transition-colors duration-200 active:scale-95 cursor-pointer pb-2 ${
-                    isActive
-                      ? "text-[#003366]"
-                      : "text-gray-400 hover:text-[#111111]"
-                  }`}
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-[18px] h-[18px]"
+                  aria-hidden="true"
                 >
-                  <span>{category}</span>
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeWorkCategory"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 30,
-                      }}
-                      className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#003366] rounded-full"
-                    />
-                  )}
-                </button>
-              );
-            })}
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94" />
+                  <path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32" />
+                  <path d="M8.56 2.75c4.37 6 6 9.42 8 17.72" />
+                </svg>
+              </a>
+
+              <a
+                href="https://github.com/Ramesha1122"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="hover:text-[#003366] hover:-translate-y-0.5 active:scale-95 transition-all duration-200 flex items-center"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-[18px] h-[18px]"
+                  aria-hidden="true"
+                >
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg>
+              </a>
+            </div>
+
+            <div className="flex items-center gap-2 text-[12px] text-gray-600 font-medium">
+              <span className="w-2 h-2 rounded-full bg-[#15803D] animate-pulse" />
+              <span>Matara, Sri Lanka</span>
+            </div>
           </div>
 
-          {/* Animated Filtered Project Wrapper */}
-          <AnimatePresence mode="wait">
+          {/* Main Navigation */}
+          <div className="py-4 sm:py-5 flex items-center justify-between">
+            <Magnetic strength={0.2}>
+              <Link
+                href="/"
+                className="text-[20px] font-bold tracking-[-0.02em] text-[#003366] hover:opacity-80 active:scale-[0.98] transition-all duration-200 inline-block"
+              >
+                Hiruni Ramesha
+              </Link>
+            </Magnetic>
+
+            <nav className="flex items-center gap-10 md:gap-14 text-[17px] text-gray-500 font-normal">
+              <Magnetic strength={0.25}>
+                <Link
+                  href="/work"
+                  className="hover:text-[#003366] active:scale-95 transition-all duration-200 inline-block"
+                >
+                  Work
+                </Link>
+              </Magnetic>
+              <Magnetic strength={0.25}>
+                <Link
+                  href="/about"
+                  className="hover:text-[#003366] active:scale-95 transition-all duration-200 inline-block"
+                >
+                  About
+                </Link>
+              </Magnetic>
+              <Magnetic strength={0.25}>
+                <Link
+                  href="/contact"
+                  className="hover:text-[#003366] active:scale-95 transition-all duration-200 inline-block"
+                >
+                  Contact
+                </Link>
+              </Magnetic>
+            </nav>
+          </div>
+        </motion.header>
+
+        {/* Balanced Hero Split Section — Left Centered Vertically, Right Flush Bottom */}
+        <section className="w-full max-w-[1440px] mx-auto px-8 md:px-14 pt-2 pb-0 flex-1 min-h-0 flex items-stretch">
+          <div className="w-full h-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+            {/* Left Column — Vertically Centered / Positioned Higher */}
+            <div className="lg:col-span-6 flex flex-col justify-center pb-10 lg:pb-12">
+              <div>
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: 0.1,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-gray-200/90 shadow-xs text-[11px] tracking-wide mb-6"
+                >
+                  <span className="font-bold uppercase tracking-[0.14em] text-[#003366]">
+                    DESIGN ENGINEER
+                  </span>
+                  <span className="text-gray-300">•</span>
+                  <span className="text-gray-500">
+                    UI/UX, Visual &amp; Web / Mobile
+                  </span>
+                </motion.div>
+
+                <h1 className="text-5xl sm:text-6xl xl:text-[72px] font-bold tracking-[-0.04em] leading-[1.03] text-[#111111]">
+                  <MaskedLine delay={0.14}>
+                    Solving <span className="text-[#003366]">Real</span>
+                  </MaskedLine>
+                  <MaskedLine delay={0.22}>Problems From</MaskedLine>
+                  <MaskedLine delay={0.3}>
+                    <span className="text-[#003366]">Design</span> To{" "}
+                    <span className="text-[#003366]">Code</span>.
+                  </MaskedLine>
+                </h1>
+
+                <motion.p
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: 0.38,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="mt-6 text-[15px] sm:text-[16px] leading-[1.68] text-gray-500 max-w-[460px]"
+                >
+                  Crafting intuitive UI/UX &amp; visual brand experiences, and
+                  building responsive web and mobile applications from concept to
+                  launch.
+                </motion.p>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: 0.46,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="mt-8 flex flex-wrap items-center gap-4"
+                >
+                  <Magnetic strength={0.18}>
+                    <Link
+                      href="/work"
+                      className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#003366] text-white text-[14px] font-medium hover:bg-[#002244] active:scale-[0.98] transition-all shadow-sm"
+                    >
+                      <span>Explore My Work</span>
+                      <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </Link>
+                  </Magnetic>
+
+                  <Magnetic strength={0.18}>
+                    <a
+                      href="/resume.pdf"
+                      download
+                      className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-[#111111] border border-gray-200 text-[14px] font-medium hover:border-[#003366] hover:text-[#003366] active:scale-[0.98] transition-all"
+                    >
+                      <Download className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+                      <span>Download Resume</span>
+                    </a>
+                  </Magnetic>
+                </motion.div>
+              </div>
+            </div>
+
+            {/* Right Column: Large Cutout Portrait Seated Flush on Bottom Strip */}
+            <div className="lg:col-span-6 h-full relative flex justify-center lg:justify-end items-end">
+              {/* Top Floating Badge */}
+              <motion.div
+                initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                animate={{
+                  opacity: 1,
+                  y: [0, -6, 0],
+                  scale: 1,
+                }}
+                transition={{
+                  opacity: { duration: 0.6, delay: 0.42 },
+                  scale: { duration: 0.6, delay: 0.42 },
+                  y: {
+                    duration: 4.2,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: 0.8,
+                  },
+                }}
+                className="hidden sm:flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/95 backdrop-blur border border-gray-200/80 shadow-[0_10px_28px_rgba(0,51,102,0.08)] absolute top-4 left-2 lg:left-4 z-20"
+              >
+                <div className="w-9 h-9 rounded-xl bg-[#EEF4FA] text-[#003366] flex items-center justify-center shrink-0">
+                  <Sparkles className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="text-[12px] font-bold text-[#111111] leading-tight">
+                    UI/UX &amp; Visual Design
+                  </p>
+                  <p className="text-[11px] text-gray-500 mt-0.5">
+                    Figma • Brand &amp; Graphic
+                  </p>
+                </div>
+              </motion.div>
+
+              {/* Cutout Portrait Image (Tall & Flush to Bottom Strip, Zero Overflow) */}
+              <motion.div
+                initial={{ opacity: 0, y: 28 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.85,
+                  delay: 0.2,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="relative w-full max-w-[580px] flex items-end justify-center leading-none"
+              >
+                <img
+                  src="/hiruni-cutout.png"
+                  alt="Hiruni Ramesha"
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                  }}
+                  className="block w-full h-auto max-h-[560px] lg:max-h-[calc(100vh-145px)] object-contain object-bottom select-none"
+                />
+
+                {/* Bottom Floating Badge */}
+                <motion.div
+                  initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                  animate={{
+                    opacity: 1,
+                    y: [0, 5, 0],
+                    scale: 1,
+                  }}
+                  transition={{
+                    opacity: { duration: 0.6, delay: 0.52 },
+                    scale: { duration: 0.6, delay: 0.52 },
+                    y: {
+                      duration: 4.6,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                      delay: 1.0,
+                    },
+                  }}
+                  className="hidden sm:flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/95 backdrop-blur border border-gray-200/80 shadow-[0_10px_28px_rgba(0,51,102,0.08)] absolute bottom-5 right-2 lg:right-4 z-20"
+                >
+                  <div className="w-9 h-9 rounded-xl bg-[#003366] text-white flex items-center justify-center shrink-0">
+                    <Code2 className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <p className="text-[12px] font-bold text-[#111111] leading-tight">
+                      Web &amp; Mobile Dev
+                    </p>
+                    <p className="text-[11px] text-gray-500 mt-0.5">
+                      React • Next.js • Mobile Apps
+                    </p>
+                  </div>
+                </motion.div>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* Bottom Continuous Capabilities Ticker Strip */}
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full bg-white border-t border-gray-200/80 relative z-20 shrink-0"
+      >
+        <div className="w-full max-w-[1440px] mx-auto px-8 md:px-14 py-4 flex items-center justify-between gap-6 text-[12px] text-gray-500">
+          <div className="flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
             <motion.div
-              key={activeCategory}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              animate={{ x: ["0%", "-50%"] }}
+              transition={{
+                repeat: Infinity,
+                duration: 28,
+                ease: "linear",
+              }}
+              className="flex items-center gap-6 w-max whitespace-nowrap"
             >
-              {/* 1. Featured Full-Width Hero Project Card */}
-              {featuredProject && (
-                <div className="pb-12 border-b border-gray-200">
-                  <Link
-                    href={featuredProject.href}
-                    data-cursor="view"
-                    target={
-                      featuredProject.href.startsWith("http")
-                        ? "_blank"
-                        : undefined
-                    }
-                    rel={
-                      featuredProject.href.startsWith("http")
-                        ? "noopener noreferrer"
-                        : undefined
-                    }
-                    className="group block relative w-full h-[460px] sm:h-[560px] lg:h-[620px] overflow-hidden rounded-2xl bg-[#D8D7D3] border border-gray-200/80 active:scale-[0.995] transition-transform duration-200"
-                  >
-                    <img
-                      src={featuredProject.image}
-                      alt={featuredProject.title}
-                      onError={(e) => {
-                        e.currentTarget.style.display = "none";
-                      }}
-                      style={{
-                        WebkitMaskImage:
-                          "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)",
-                        maskImage:
-                          "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)",
-                      }}
-                      className="w-full h-full object-contain object-bottom pt-8 sm:pt-12 pb-0 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    />
-
-                    {/* Subtle Bottom Vignette for Crisp White Text */}
-                    <div className="absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none" />
-
-                    {/* Top-Right Hover Pill */}
-                    <div className="absolute top-6 right-6 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111111]/80 backdrop-blur-md text-white text-[12px] font-medium tracking-wide opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-                      <span>View</span>
-                      <ArrowUpRight className="w-4 h-4 stroke-[2]" />
-                    </div>
-
-                    {/* Bottom-Left Overlay Title, Subtitle, Year & Pill */}
-                    <div className="absolute bottom-7 left-7 sm:bottom-10 sm:left-10 text-white z-10">
-                      <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] uppercase leading-none">
-                        {featuredProject.title}
-                      </h2>
-                      <p className="mt-2 text-sm sm:text-base text-white/85 font-normal">
-                        {featuredProject.subtitle}
-                      </p>
-                      <div className="mt-3 flex items-center gap-3">
-                        <span className="text-base sm:text-lg font-semibold text-white/95">
-                          {featuredProject.year}
-                        </span>
-                        <span className="px-3 py-1 bg-white text-[#111111] text-[11px] font-bold uppercase tracking-wider rounded-sm">
-                          {featuredProject.category}
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                </div>
-              )}
-
-              {/* 2. Split Horizontal Rows */}
-              {splitRowProjects.length > 0 && (
-                <div className="divide-y divide-gray-200 border-b border-gray-200">
-                  {splitRowProjects.map((project, idx) => {
-                    const isExternal = project.href.startsWith("http");
-                    return (
-                      <ScrollReveal key={project.id} delay={idx * 0.08}>
-                        <article className="py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch group">
-                          {/* Left Column */}
-                          <div className="lg:col-span-6 flex flex-col justify-between pr-0 lg:pr-8">
-                            <div>
-                              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] uppercase text-[#111111] group-hover:text-[#003366] transition-colors">
-                                <Link
-                                  href={project.href}
-                                  target={isExternal ? "_blank" : undefined}
-                                  rel={
-                                    isExternal
-                                      ? "noopener noreferrer"
-                                      : undefined
-                                  }
-                                  className="inline-flex items-center gap-2"
-                                >
-                                  <span>{project.title}</span>
-                                  <ArrowUpRight className="w-6 h-6 text-[#003366] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-                                </Link>
-                              </h2>
-                              <p className="mt-1 text-sm text-gray-500">
-                                {project.subtitle}
-                              </p>
-                              <p className="mt-2 text-lg font-medium text-gray-800">
-                                {project.year}
-                              </p>
-                              <span className="mt-2.5 inline-block px-2.5 py-1 bg-gray-200/80 text-gray-700 text-[11px] font-semibold uppercase tracking-wider rounded-sm">
-                                {project.category}
-                              </span>
-                            </div>
-
-                            {/* Bottom Metadata Columns */}
-                            <div className="mt-10 pt-4 flex items-center gap-12 text-xs">
-                              <div>
-                                <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400">
-                                  INDUSTRY
-                                </p>
-                                <p className="mt-1 font-medium text-gray-700">
-                                  {project.industry}
-                                </p>
-                              </div>
-                              <div>
-                                <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400">
-                                  TYPE
-                                </p>
-                                <p className="mt-1 font-medium text-gray-700">
-                                  {project.type}
-                                </p>
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* Right Column: Clean Image Card */}
-                          <div className="lg:col-span-6">
-                            <Link
-                              href={project.href}
-                              data-cursor="view"
-                              target={isExternal ? "_blank" : undefined}
-                              rel={
-                                isExternal ? "noopener noreferrer" : undefined
-                              }
-                              className="block relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-[#141619] active:scale-[0.99] transition-transform duration-200"
-                            >
-                              <img
-                                src={project.image}
-                                alt={project.title}
-                                onError={(e) => {
-                                  e.currentTarget.style.display = "none";
-                                }}
-                                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                              />
-                              <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-white flex items-center justify-center opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-                                <ArrowUpRight className="w-4 h-4 stroke-[2]" />
-                              </div>
-                            </Link>
-                          </div>
-                        </article>
-                      </ScrollReveal>
-                    );
-                  })}
-                </div>
-              )}
-
-              {/* 3. Bottom 2-Column Side-by-Side Grid */}
-              {gridProjects.length > 0 && (
-                <div className="pt-10 grid grid-cols-1 md:grid-cols-2 gap-10">
-                  {gridProjects.map((project, idx) => {
-                    const isExternal = project.href.startsWith("http");
-                    return (
-                      <ScrollReveal key={project.id} delay={idx * 0.1}>
-                        <article className="group flex flex-col">
-                          <Link
-                            href={project.href}
-                            data-cursor="view"
-                            target={isExternal ? "_blank" : undefined}
-                            rel={isExternal ? "noopener noreferrer" : undefined}
-                            className="block relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#141619] active:scale-[0.99] transition-transform duration-200"
-                          >
-                            <img
-                              src={project.image}
-                              alt={project.title}
-                              onError={(e) => {
-                                e.currentTarget.style.display = "none";
-                              }}
-                              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                            />
-                            <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-white flex items-center justify-center opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-                              <ArrowUpRight className="w-4 h-4 stroke-[2]" />
-                            </div>
-                          </Link>
-
-                          <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
-                            <div>
-                              <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] uppercase text-[#111111] group-hover:text-[#003366] transition-colors">
-                                <Link
-                                  href={project.href}
-                                  target={isExternal ? "_blank" : undefined}
-                                  rel={
-                                    isExternal
-                                      ? "noopener noreferrer"
-                                      : undefined
-                                  }
-                                  className="inline-flex items-center gap-1.5"
-                                >
-                                  <span>{project.title}</span>
-                                  <ArrowUpRight className="w-5 h-5 text-[#003366] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-                                </Link>
-                              </h3>
-                              <p className="mt-1 text-base font-medium text-gray-800">
-                                {project.year}
-                              </p>
-                              <span className="mt-2 inline-block px-2.5 py-1 bg-gray-200/80 text-gray-700 text-[11px] font-semibold uppercase tracking-wider rounded-sm">
-                                {project.category}
-                              </span>
-                            </div>
-
-                            <div className="flex items-center gap-8 text-xs">
-                              <div>
-                                <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400">
-                                  INDUSTRY
-                                </p>
-                                <p className="mt-1 font-medium text-gray-700">
-                                  {project.industry}
-                                </p>
-                              </div>
-                              <div>
-                                <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400">
-                                  TYPE
-                                </p>
-                                <p className="mt-1 font-medium text-gray-700">
-                                  {project.type}
-                                </p>
-                              </div>
-                            </div>
-                          </div>
-                        </article>
-                      </ScrollReveal>
-                    );
-                  })}
-                </div>
-              )}
+              {[...SKILLS_TICKER, ...SKILLS_TICKER].map((item, index) => (
+                <span
+                  key={`${item}-${index}`}
+                  className="inline-flex items-center gap-6"
+                >
+                  <span className="hover:text-[#003366] transition-colors">
+                    {item}
+                  </span>
+                  <span className="text-gray-300">✦</span>
+                </span>
+              ))}
             </motion.div>
-          </AnimatePresence>
-        </div>
-      </main>
+          </div>
 
-      {/* Editorial Footer ("LET'S TALK") */}
-      <footer className="w-full bg-white border-t border-gray-200">
-        <div className="w-full max-w-[1440px] mx-auto px-8 md:px-14 py-16">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-gray-400 mb-3">
-            OPEN FOR UI/UX &amp; FRONTEND ROLES
-          </p>
-          <Magnetic strength={0.14}>
-            <Link
-              href="/contact"
-              className="group inline-flex items-center gap-5 text-5xl sm:text-7xl lg:text-[84px] font-bold tracking-[-0.04em] leading-none text-[#111111] hover:text-[#003366] active:scale-[0.98] transition-colors duration-200"
-            >
-              <span>LET&apos;S TALK</span>
-              <span className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#003366] text-white flex items-center justify-center transition-transform duration-300 group-hover:rotate-45 group-hover:scale-105">
-                <ArrowUpRight className="w-6 h-6 sm:w-8 sm:h-8 stroke-[2.2]" />
-              </span>
-            </Link>
-          </Magnetic>
-
-          <p className="mt-10 text-[14px] text-gray-500">
-            © 2026 Hiruni Ramesha. Matara, Sri Lanka.
-          </p>
+          <Link
+            href="/work"
+            className="shrink-0 group inline-flex items-center gap-1.5 font-semibold text-[#111111] hover:text-[#003366] transition-colors"
+          >
+            <span>Selected Case Studies</span>
+            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
         </div>
-      </footer>
+      </motion.div>
     </div>
   );
 }
