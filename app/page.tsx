@@ -315,7 +315,11 @@ export default function WorkPage() {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: 0.55,
+              delay: 0.05,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="inline-flex items-center gap-2 mb-3"
           >
             <span className="w-2 h-2 rounded-full bg-[#003366] animate-pulse" />
@@ -333,7 +337,11 @@ export default function WorkPage() {
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: 0.65,
+              delay: 0.22,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="mt-4 text-[15px] sm:text-[16px] leading-[1.6] text-gray-500 max-w-[460px]"
           >
             <strong className="font-semibold text-[#111111]">
@@ -389,7 +397,7 @@ export default function WorkPage() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
             >
-              {/* 1. Featured Full-Width Hero Project Card (Exact Screenshot Match) */}
+              {/* 1. Featured Full-Width Hero Project Card */}
               {featuredProject && (
                 <div className="pb-12 border-b border-gray-200">
                   <Link
@@ -410,6 +418,9 @@ export default function WorkPage() {
                     <img
                       src={featuredProject.image}
                       alt={featuredProject.title}
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
                       style={{
                         WebkitMaskImage:
                           "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)",
@@ -521,6 +532,9 @@ export default function WorkPage() {
                               <img
                                 src={project.image}
                                 alt={project.title}
+                                onError={(e) => {
+                                  e.currentTarget.style.display = "none";
+                                }}
                                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                               />
                               <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-white flex items-center justify-center opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
@@ -553,6 +567,9 @@ export default function WorkPage() {
                             <img
                               src={project.image}
                               alt={project.title}
+                              onError={(e) => {
+                                e.currentTarget.style.display = "none";
+                              }}
                               className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                             />
                             <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-white flex items-center justify-center opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
