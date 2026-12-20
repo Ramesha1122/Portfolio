@@ -26,6 +26,17 @@ interface Project {
 
 const PROJECTS: Project[] = [
   {
+    id: "sltb-parcel",
+    title: "SLTB PARCEL SYSTEM",
+    subtitle: "Digitizing Intercity Bus Parcel Logistics Across 3 Mobile Roles",
+    year: "2026",
+    category: "FRONTEND & CODE",
+    industry: "Public Transport & Logistics",
+    type: "React Native, Node.js & UX",
+    image: "/projects/sltb-parcel-cover.png",
+    href: "/work/sltb-parcel",
+  },
+  {
     id: "failhub",
     title: "FAILHUB",
     subtitle: "A Safe Space for Professional Failures",
@@ -410,20 +421,14 @@ export default function WorkPage() {
                     }
                     className="group block relative w-full h-[460px] sm:h-[560px] lg:h-[620px] overflow-hidden rounded-2xl bg-[#D8D7D3] border border-gray-200/80 active:scale-[0.995] transition-transform duration-200"
                   >
-                    {/* Seamless Blended Mockup Image */}
+                    {/* Full-Bleed Cover Image */}
                     <img
                       src={featuredProject.image}
                       alt={featuredProject.title}
                       onError={(e) => {
                         e.currentTarget.style.display = "none";
                       }}
-                      style={{
-                        WebkitMaskImage:
-                          "linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)",
-                        maskImage:
-                          "linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)",
-                      }}
-                      className="w-full h-full object-contain object-center pt-6 pb-16 sm:pt-8 sm:pb-12 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
 
                     {/* Subtle Bottom Vignette for Crisp White Text */}
