@@ -77,7 +77,7 @@ const STORY_STEPS: StoryStep[] = [
     side: "left",
     mood: "excited",
     mascotLine:
-      "Woohoo! Click any screen to enlarge it! Check out the design tokens, full screens, and UX laws that shaped FailHub!",
+      "Woohoo! Click any screen to enlarge it! Check out the design tokens, full 13-screen flow, and UX laws that shaped FailHub!",
   },
   {
     id: "prototype",
@@ -92,32 +92,32 @@ const STORY_STEPS: StoryStep[] = [
 
 const HERO_GALLERY = [
   {
-    id: "hero",
-    label: "Platform Overview",
-    src: "/images/failhub/hero-mockup.png",
+    id: "without-login",
+    label: "Public Feed",
+    src: "/images/failhub/without-login.jpg",
     caption:
-      "FailHub desktop web platform — combining anonymous failure storytelling with direct mentor discovery.",
-  },
-  {
-    id: "splash",
-    label: "Splash & Sign In",
-    src: "/images/failhub/screen-splash.png",
-    caption:
-      "Welcoming onboarding screen with clear safe-space messaging and one-click Google sign-in.",
+      "Public landing feed letting visitors preview real failure stories and mentors before creating an account.",
   },
   {
     id: "home",
     label: "Home Feed",
-    src: "/images/failhub/screen-home.png",
+    src: "/images/failhub/home-feed.jpg",
     caption:
-      "Community feed featuring anonymous posts, supportive reactions, and quick mentor access.",
+      "Logged-in community feed with quick posting, activity updates, and mentor discovery.",
   },
   {
     id: "mentors",
     label: "Mentors Directory",
-    src: "/images/failhub/screen-mentors.png",
+    src: "/images/failhub/mentors.jpg",
     caption:
       "Trust-first mentor directory highlighting mentors' own past failure quotes and helped counts.",
+  },
+  {
+    id: "booking",
+    label: "Mentor Booking",
+    src: "/images/failhub/book-meeting.jpg",
+    caption:
+      "Calendar and time-slot booking flow where users can ask for guidance safely.",
   },
 ];
 
@@ -182,29 +182,69 @@ const STYLE_GUIDE = {
 
 const FINAL_SCREENS = [
   {
-    title: "01 — Splash & Sign In",
-    src: "/images/failhub/screen-splash.png",
-    desc: "Approachable visual identity with clear purpose messaging and one-click Google sign-in.",
+    title: "01 — Public Feed (Without Login)",
+    src: "/images/failhub/without-login.jpg",
+    desc: "Entry view letting new visitors explore failure stories, lessons, and mentors before signing up.",
   },
   {
-    title: "02 — Home Screen",
-    src: "/images/failhub/screen-home.png",
-    desc: "Central community hub with anonymous posting, support reactions, and quick mentor access.",
+    title: "02 — Log In",
+    src: "/images/failhub/login.jpg",
+    desc: "Simple, welcoming sign-in screen with email, Google, and Facebook options.",
   },
   {
-    title: "03 — Add Experience",
-    src: "/images/failhub/screen-experience.png",
-    desc: "Structured reflection prompts ('What went wrong?' & 'Lessons Learned') for past setbacks.",
+    title: "03 — Create Account (Real vs. Anonymous)",
+    src: "/images/failhub/signup.jpg",
+    desc: "Identity-first onboarding letting users choose a Real Profile or an Anonymous Alias (Quiet Finch #412).",
   },
   {
-    title: "04 — Add Failure Post",
-    src: "/images/failhub/screen-failure.png",
-    desc: "Action-oriented flow ('Where I’m Stuck?') for professionals seeking practical advice on active blockers.",
+    title: "04 — Home Feed (Logged In)",
+    src: "/images/failhub/home-feed.jpg",
+    desc: "Central community hub with post creation, Activity updates, and quick Mentor booking.",
   },
   {
-    title: "05 — Mentors Page",
-    src: "/images/failhub/screen-mentors.png",
-    desc: "Skill category filters, mentor failure quotes, and 'Helped Count' impact badges.",
+    title: "05 — Create Post: Add Failure",
+    src: "/images/failhub/add-failure.jpg",
+    desc: "Red-accented 'Where I'm Stuck?' flow with guided prompts and an anonymous posting toggle.",
+  },
+  {
+    title: "06 — Create Post: Add Experience",
+    src: "/images/failhub/add-experience.jpg",
+    desc: "Green-accented 'Lessons Learned?' reflection flow for sharing past setbacks safely.",
+  },
+  {
+    title: "07 — Mentors & Community Leaders",
+    src: "/images/failhub/mentors.jpg",
+    desc: "Category filters, mentor past-failure quotes, helped counts, and direct 'Ask for Guidance' buttons.",
+  },
+  {
+    title: "08 — Mentor Profile: Overview",
+    src: "/images/failhub/mentor-overview.jpg",
+    desc: "Highlights the mentor's biggest failure, key lessons, session format, and upcoming availability.",
+  },
+  {
+    title: "09 — Mentor Profile: Failures & Lessons",
+    src: "/images/failhub/mentor-posts.jpg",
+    desc: "Dedicated tab showcasing the mentor's own 'Where I'm Stuck' and 'Lessons' posts.",
+  },
+  {
+    title: "10 — Mentor Profile: Reviews",
+    src: "/images/failhub/mentor-reviews.jpg",
+    desc: "Peer and mentee feedback including anonymous reflections confirming a safe experience.",
+  },
+  {
+    title: "11 — Book Meeting & Availability",
+    src: "/images/failhub/book-meeting.jpg",
+    desc: "Interactive calendar highlighting open dates, time slot pills, and a 'Where I'm Stuck?' prompt.",
+  },
+  {
+    title: "12 — Guidance Request Sent",
+    src: "/images/failhub/guidance-sent.jpg",
+    desc: "Clear confirmation modal displaying the requested session date and time.",
+  },
+  {
+    title: "13 — Messages / Chat",
+    src: "/images/failhub/messages.jpg",
+    desc: "Clean 1-on-1 messaging interface for safe, direct follow-ups with mentors.",
   },
 ];
 
@@ -268,14 +308,14 @@ interface ZoomedAsset {
   caption?: string;
 }
 
-/** Clean Photo/UI Frame with Click-to-Enlarge Lightbox & Automatic Fallback */
+/** Clean Photo/UI Frame with Click-to-Enlarge Lightbox, Full-Height Support & Automatic Fallback */
 function CaseStudyAsset({
   src,
   alt,
-  aspectClass = "aspect-16/10",
+  aspectClass = "",
   placeholderLabel,
   caption,
-  fitMode = "cover",
+  fitMode = "auto",
   onZoom,
 }: {
   src: string;
@@ -283,7 +323,7 @@ function CaseStudyAsset({
   aspectClass?: string;
   placeholderLabel?: string;
   caption?: string;
-  fitMode?: "cover" | "contain";
+  fitMode?: "auto" | "cover" | "contain";
   onZoom?: (asset: ZoomedAsset) => void;
 }) {
   const [hasError, setHasError] = useState(false);
@@ -292,6 +332,8 @@ function CaseStudyAsset({
     setHasError(false);
   }, [src]);
 
+  const isAuto = fitMode === "auto";
+
   return (
     <div
       onClick={() => {
@@ -299,8 +341,10 @@ function CaseStudyAsset({
           onZoom({ src, alt, caption });
         }
       }}
-      className={`group relative w-full ${aspectClass} rounded-2xl border border-gray-200/90 ${
-        fitMode === "contain" ? "bg-white" : "bg-[#F8FAFC]"
+      className={`group relative w-full ${
+        isAuto ? "h-auto" : aspectClass
+      } rounded-2xl border border-gray-200/90 ${
+        fitMode === "contain" || isAuto ? "bg-white" : "bg-[#F8FAFC]"
       } overflow-hidden shadow-[0_8px_30px_rgba(0,51,102,0.04)] ${
         !hasError && onZoom ? "cursor-zoom-in" : ""
       }`}
@@ -311,10 +355,12 @@ function CaseStudyAsset({
             src={src}
             alt={alt}
             onError={() => setHasError(true)}
-            className={`w-full h-full transition-transform duration-500 group-hover:scale-[1.02] ${
-              fitMode === "contain"
-                ? "object-contain p-3"
-                : "object-cover object-top"
+            className={`w-full transition-transform duration-500 group-hover:scale-[1.01] ${
+              isAuto
+                ? "h-auto block"
+                : fitMode === "contain"
+                ? "h-full object-contain p-2"
+                : "h-full object-cover object-top"
             }`}
           />
           {onZoom && (
@@ -325,7 +371,11 @@ function CaseStudyAsset({
           )}
         </>
       ) : (
-        <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#F8FAFC] to-gray-100/80">
+        <div
+          className={`w-full ${
+            isAuto ? "min-h-[260px]" : "h-full"
+          } flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#F8FAFC] to-gray-100/80`}
+        >
           <div className="w-10 h-10 rounded-xl bg-[#003366]/10 text-[#003366] flex items-center justify-center mb-2.5">
             <ImageIcon className="w-5 h-5" />
           </div>
@@ -535,11 +585,11 @@ function PixieGuideCharacter({
 }
 
 const FIGMA_PROTOTYPE_URL =
-  "https://www.figma.com/proto/UYhnxK7arEFeZCg01hVgmd/FailHub?node-id=476-1191&starting-point-node-id=491%3A4046&t=kMnob6D5R4SQLNts-1";
+  "https://www.figma.com/proto/0bF2jPsTtAtuLNC5lXd4A1/Failhub-New-Version?node-id=1-12&t=RppudulH1sqgh2u9-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A12";
 
-// Modern Figma Embed URL format (auto-loads interactive prototype)
+// Modern Figma Embed URL format (scales down 1440x1024 cleanly without clipping bottom elements)
 const FIGMA_EMBED_SRC =
-  "https://embed.figma.com/proto/UYhnxK7arEFeZCg01hVgmd/FailHub?node-id=476-1191&starting-point-node-id=491%3A4046&scaling=scale-down-width&content-scaling=fixed&embed-host=share";
+  "https://embed.figma.com/proto/0bF2jPsTtAtuLNC5lXd4A1/Failhub-New-Version?node-id=1-12&starting-point-node-id=1%3A12&scaling=scale-down&page-id=0%3A1&embed-host=share&hide-ui=1";
 
 export default function FailHubCaseStudy() {
   const [currentStepIdx, setCurrentStepIdx] = useState(0);
@@ -624,7 +674,6 @@ export default function FailHubCaseStudy() {
     (text: string) => {
       if (typeof window === "undefined" || !soundEnabled) return;
 
-      // Soft cute double-chirp sound before speaking
       try {
         const AudioCtx =
           window.AudioContext ||
@@ -690,7 +739,6 @@ export default function FailHubCaseStudy() {
     }
   }, [currentStepIdx, soundEnabled, activeStep.mascotLine, speakStep]);
 
-  // Unlock browser speech synthesis on the user's very first interaction anywhere on the page
   useEffect(() => {
     const unlockAudio = () => {
       if (soundEnabled) {
@@ -752,7 +800,7 @@ export default function FailHubCaseStudy() {
             </div>
           </div>
 
-          {/* Big Visual Showcase + Auto-Rotating Thumbnails */}
+          {/* Big Visual Showcase + Auto-Rotating Thumbnails (Full Image Visible) */}
           <div className="space-y-3">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
@@ -765,7 +813,7 @@ export default function FailHubCaseStudy() {
                 <CaseStudyAsset
                   src={activeHero.src}
                   alt={activeHero.label}
-                  aspectClass="aspect-16/10"
+                  fitMode="auto"
                   placeholderLabel="1600 × 1000 px"
                   caption={activeHero.caption}
                   onZoom={setZoomedAsset}
@@ -965,7 +1013,7 @@ export default function FailHubCaseStudy() {
             feel comfortable sharing failures and receiving meaningful guidance?
           </blockquote>
 
-          {/* Storyboard Visuals (Click to Enlarge) */}
+          {/* Storyboard Visuals (Full Height & Click to Enlarge) */}
           <div className="space-y-6 pt-2">
             <div className="space-y-2.5">
               <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
@@ -974,7 +1022,7 @@ export default function FailHubCaseStudy() {
               <CaseStudyAsset
                 src="/images/failhub/storyboard-big-picture.png"
                 alt="Big Picture Storyboard"
-                aspectClass="aspect-16/9"
+                fitMode="auto"
                 placeholderLabel="1400 × 750 px"
                 caption="Mapping how a professional experiences a workplace setback and hesitates before finding FailHub."
                 onZoom={setZoomedAsset}
@@ -992,7 +1040,7 @@ export default function FailHubCaseStudy() {
               <CaseStudyAsset
                 src="/images/failhub/storyboard-closeup.png"
                 alt="Close-up Storyboard"
-                aspectClass="aspect-16/9"
+                fitMode="auto"
                 placeholderLabel="1400 × 750 px"
                 caption="Step-by-step interaction flow showing anonymous posting and receiving actionable mentor feedback."
                 onZoom={setZoomedAsset}
@@ -1137,7 +1185,7 @@ export default function FailHubCaseStudy() {
               <CaseStudyAsset
                 src={activePersona.image}
                 alt={activePersona.name}
-                aspectClass="aspect-16/10"
+                fitMode="auto"
                 placeholderLabel="1400 × 900 px"
                 caption={activePersona.caption}
                 onZoom={setZoomedAsset}
@@ -1179,14 +1227,14 @@ export default function FailHubCaseStudy() {
             <CaseStudyAsset
               src="/images/failhub/user-journey-map.png"
               alt="User Journey Map"
-              aspectClass="aspect-16/8"
+              fitMode="auto"
               placeholderLabel="1400 × 650 px"
-              caption="Four-stage journey across Splash & Sign In, Explore Home, Create Post, and Find Mentor Support."
+              caption="Five-stage journey across Discover & Auth, Explore Home, Create Post, Mentor Discovery, and Guidance & Chat."
               onZoom={setZoomedAsset}
             />
             <p className="pl-3.5 border-l-2 border-gray-300 text-xs text-gray-500">
-              Four-stage journey across Splash & Sign In, Explore Home, Create
-              Post, and Find Mentor Support.
+              Five-stage journey across Discover & Auth, Explore Home, Create
+              Post, Mentor Discovery, and Guidance & Chat.
             </p>
           </div>
 
@@ -1197,7 +1245,7 @@ export default function FailHubCaseStudy() {
             <CaseStudyAsset
               src="/images/failhub/sitemap.png"
               alt="FailHub Site Map"
-              aspectClass="aspect-16/9"
+              fitMode="auto"
               placeholderLabel="1200 × 700 px"
               caption="Streamlined navigation separating Add Failure (active blockers) from Add Experience (past lessons)."
               onZoom={setZoomedAsset}
@@ -1304,18 +1352,18 @@ export default function FailHubCaseStudy() {
             </div>
           </div>
 
-          {/* Core Screens 2-Column Editorial Grid */}
+          {/* Core Screens Full-Height Editorial Grid (No Cropping) */}
           <div className="space-y-4">
             <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
-              CORE SCREENS (CLICK TO ENLARGE)
+              CORE SCREENS (FULL HEIGHT • CLICK TO ENLARGE)
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
               {FINAL_SCREENS.map((screen) => (
                 <div key={screen.title} className="space-y-2.5">
                   <CaseStudyAsset
                     src={screen.src}
                     alt={screen.title}
-                    aspectClass="aspect-16/10"
+                    fitMode="auto"
                     placeholderLabel="1440 × 900 px"
                     caption={screen.desc}
                     onZoom={setZoomedAsset}
@@ -1393,12 +1441,12 @@ export default function FailHubCaseStudy() {
             below.
           </p>
 
-          {/* Auto-Loaded Interactive Figma Prototype Frame */}
-          <div className="rounded-3xl overflow-hidden border border-gray-200/90 bg-[#0F172A] shadow-[0_20px_50px_rgba(0,51,102,0.12)]">
-            <div className="aspect-16/10 w-full bg-[#0F172A]">
+          {/* Auto-Loaded Interactive Figma Prototype Frame (1440 x 1024 exact ratio) */}
+          <div className="rounded-3xl overflow-hidden border border-gray-200/90 bg-white shadow-[0_20px_50px_rgba(0,51,102,0.12)]">
+            <div className="w-full aspect-[1440/1024] min-h-[580px] sm:min-h-[680px] bg-white">
               <iframe
                 title="FailHub Interactive Figma Prototype"
-                className="w-full h-full border-0"
+                className="w-full h-full border-0 block"
                 src={FIGMA_EMBED_SRC}
                 allowFullScreen
               />
