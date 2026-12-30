@@ -2058,16 +2058,14 @@ export default function SltbParcelCaseStudy() {
               </span>
             </div>
 
-            <div className="rounded-3xl overflow-hidden border border-[#E8DCDC] bg-[#1A1414] shadow-[0_16px_40px_rgba(127,29,29,0.12)] flex justify-center">
-              <video
-                controls
-                playsInline
-                preload="metadata"
-                className="w-full max-h-[600px] object-contain bg-black"
-              >
-                <source src="/videos/sltb-app-demo.mp4#t=0.1" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
+            <div className="rounded-3xl overflow-hidden border border-[#E8DCDC] bg-[#1A1414] shadow-[0_16px_40px_rgba(127,29,29,0.12)] aspect-video w-full">
+              <iframe
+                className="w-full h-full border-0"
+                src="https://www.youtube.com/embed/fyUJZwrZzsQ?rel=0"
+                title="SLTB Parcel Delivery App Demo"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
             </div>
             <p className="pl-3.5 border-l-2 border-[#7F1D1D] text-xs text-gray-500">
               End-to-end development walkthrough demonstrating parcel booking,

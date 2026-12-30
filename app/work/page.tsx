@@ -37,6 +37,17 @@ const PROJECTS: Project[] = [
     href: "/work/sltb-parcel",
   },
   {
+    id: "moodbite",
+    title: "MOODBITE",
+    subtitle: "Playful “What Should I Eat Today?” Interactive Food Spinner",
+    year: "2026",
+    category: "UI/UX DESIGN",
+    industry: "Consumer & Lifestyle",
+    type: "Interactive Micro-App",
+    image: "/projects/moodbite-cover.png",
+    href: "/work/moodbite",
+  },
+  {
     id: "failhub",
     title: "FAILHUB",
     subtitle: "A Safe Space for Professional Failures",
