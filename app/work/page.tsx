@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import {
   motion,
@@ -8,7 +8,7 @@ import {
   useMotionValue,
   useSpring,
 } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 
 type Category = "ALL" | "UI/UX DESIGN" | "GRAPHIC DESIGN" | "FRONTEND & CODE";
 
@@ -22,6 +22,8 @@ interface Project {
   type: string;
   image: string;
   href: string;
+  /** Optional description to open in a lightbox modal instead of navigating away */
+  description?: string;
 }
 
 const PROJECTS: Project[] = [
@@ -92,15 +94,37 @@ const PROJECTS: Project[] = [
     href: "https://github.com/Ramesha1122",
   },
   {
-    id: "brand-packaging",
-    title: "LOGO & PACKAGING SUITE",
-    subtitle: "Vector Identity & Print-Ready Packaging",
+    id: "aurelia-logo",
+    title: "AURELIA LOGO DESIGN",
+    subtitle: "Minimalist Butterfly Wordmark & Brand Variations",
     year: "2026",
     category: "GRAPHIC DESIGN",
-    industry: "Print & Branding",
-    type: "Adobe Illustrator",
-    image: "/projects/graphic-packaging-cover.png",
-    href: "https://www.behance.net/hiruniramesha",
+    industry: "Brand Identity",
+    type: "Logo Design & Adobe Illustrator",
+    image: "/graphic/aurelia-logo.webp",
+    href: "/work/aurelia-logo",
+  },
+  {
+    id: "pizza-poster",
+    title: "DELICIOUS PIZZA POSTER",
+    subtitle: "Vibrant Social Media & Food Marketing Campaign",
+    year: "2026",
+    category: "GRAPHIC DESIGN",
+    industry: "Food & Beverage",
+    type: "Promotional Poster Design",
+    image: "/graphic/pizza-poster.jpg",
+    href: "/work/pizza-poster",
+  },
+  {
+    id: "travel-sri-lanka",
+    title: "TRAVEL SRI LANKA POSTER",
+    subtitle: "Destination Tourism & Lotus-Petal Editorial Layout",
+    year: "2026",
+    category: "GRAPHIC DESIGN",
+    industry: "Travel & Tourism",
+    type: "Campaign Poster Design",
+    image: "/graphic/travel-sri-lanka.jpg",
+    href: "/work/travel-sri-lanka",
   },
 ];
 
@@ -208,6 +232,16 @@ function ScrollReveal({
 
 export default function WorkPage() {
   const [activeCategory, setActiveCategory] = useState<Category>("ALL");
+  const [selectedModalProject, setSelectedModalProject] =
+    useState<Project | null>(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedModalProject(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   const filteredProjects =
     activeCategory === "ALL"
@@ -217,6 +251,16 @@ export default function WorkPage() {
   const featuredProject = filteredProjects[0];
   const splitRowProjects = filteredProjects.slice(1, 3);
   const gridProjects = filteredProjects.slice(3);
+
+  const handleProjectClick = (
+    e: React.MouseEvent,
+    project: Project
+  ) => {
+    if (project.description) {
+      e.preventDefault();
+      setSelectedModalProject(project);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-white text-[#111111] selection:bg-[#003366] selection:text-white flex flex-col justify-between overflow-x-hidden">
@@ -419,13 +463,16 @@ export default function WorkPage() {
                 <div className="pb-12 border-b border-gray-200">
                   <Link
                     href={featuredProject.href}
+                    onClick={(e) => handleProjectClick(e, featuredProject)}
                     data-cursor="view"
                     target={
+                      !featuredProject.description &&
                       featuredProject.href.startsWith("http")
                         ? "_blank"
                         : undefined
                     }
                     rel={
+                      !featuredProject.description &&
                       featuredProject.href.startsWith("http")
                         ? "noopener noreferrer"
                         : undefined
@@ -447,7 +494,7 @@ export default function WorkPage() {
 
                     {/* Top-Right Hover Pill */}
                     <div className="absolute top-6 right-6 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111111]/80 backdrop-blur-md text-white text-[12px] font-medium tracking-wide opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-                      <span>View</span>
+                      <span>{featuredProject.description ? "Preview" : "View"}</span>
                       <ArrowUpRight className="w-4 h-4 stroke-[2]" />
                     </div>
 
@@ -476,7 +523,8 @@ export default function WorkPage() {
               {splitRowProjects.length > 0 && (
                 <div className="divide-y divide-gray-200 border-b border-gray-200">
                   {splitRowProjects.map((project, idx) => {
-                    const isExternal = project.href.startsWith("http");
+                    const isExternal =
+                      !project.description && project.href.startsWith("http");
                     return (
                       <ScrollReveal key={project.id} delay={idx * 0.08}>
                         <article className="py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch group">
@@ -486,6 +534,7 @@ export default function WorkPage() {
                               <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] uppercase text-[#111111] group-hover:text-[#003366] transition-colors">
                                 <Link
                                   href={project.href}
+                                  onClick={(e) => handleProjectClick(e, project)}
                                   target={isExternal ? "_blank" : undefined}
                                   rel={
                                     isExternal
@@ -534,6 +583,7 @@ export default function WorkPage() {
                           <div className="lg:col-span-6">
                             <Link
                               href={project.href}
+                              onClick={(e) => handleProjectClick(e, project)}
                               data-cursor="view"
                               target={isExternal ? "_blank" : undefined}
                               rel={
@@ -565,12 +615,14 @@ export default function WorkPage() {
               {gridProjects.length > 0 && (
                 <div className="pt-10 grid grid-cols-1 md:grid-cols-2 gap-10">
                   {gridProjects.map((project, idx) => {
-                    const isExternal = project.href.startsWith("http");
+                    const isExternal =
+                      !project.description && project.href.startsWith("http");
                     return (
                       <ScrollReveal key={project.id} delay={idx * 0.1}>
                         <article className="group flex flex-col">
                           <Link
                             href={project.href}
+                            onClick={(e) => handleProjectClick(e, project)}
                             data-cursor="view"
                             target={isExternal ? "_blank" : undefined}
                             rel={isExternal ? "noopener noreferrer" : undefined}
@@ -594,6 +646,7 @@ export default function WorkPage() {
                               <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] uppercase text-[#111111] group-hover:text-[#003366] transition-colors">
                                 <Link
                                   href={project.href}
+                                  onClick={(e) => handleProjectClick(e, project)}
                                   target={isExternal ? "_blank" : undefined}
                                   rel={
                                     isExternal
@@ -667,6 +720,67 @@ export default function WorkPage() {
           </p>
         </div>
       </footer>
+
+      {/* Graphic Design Preview Lightbox Modal */}
+      <AnimatePresence>
+        {selectedModalProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedModalProject(null)}
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 cursor-zoom-out"
+          >
+            <motion.div
+              initial={{ scale: 0.94, opacity: 0, y: 16 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.94, opacity: 0, y: 12 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-gray-100 cursor-default"
+            >
+              {/* Modal Header */}
+              <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-gray-100">
+                <div>
+                  <span className="inline-block px-2.5 py-0.5 rounded-sm bg-[#003366]/10 text-[#003366] text-[10px] font-bold uppercase tracking-wider mb-1.5">
+                    {selectedModalProject.category} • {selectedModalProject.year}
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#111111]">
+                    {selectedModalProject.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
+                    {selectedModalProject.type}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedModalProject(null)}
+                  aria-label="Close Preview"
+                  className="w-9 h-9 rounded-full bg-gray-100 hover:bg-[#003366] text-gray-600 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Modal Image */}
+              <div className="max-h-[60vh] overflow-auto bg-[#FAFAFA] flex items-center justify-center p-4 sm:p-6">
+                <img
+                  src={selectedModalProject.image}
+                  alt={selectedModalProject.title}
+                  className="w-full h-auto max-h-[54vh] object-contain rounded-xl shadow-sm"
+                />
+              </div>
+
+              {/* Modal Description */}
+              <div className="px-6 py-5 border-t border-gray-100 bg-white">
+                <p className="text-sm sm:text-[15px] text-gray-600 leading-relaxed">
+                  {selectedModalProject.description}
+                </p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
