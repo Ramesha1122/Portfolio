@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound, useParams } from "next/navigation";
 import { motion } from "framer-motion";
@@ -79,7 +80,7 @@ const GRAPHIC_PROJECTS: GraphicProjectDetail[] = [
   },
 ];
 
-export default function GraphicProjectPage() {
+function GraphicProjectContent() {
   const params = useParams();
   const slug = typeof params?.slug === "string" ? params.slug : "";
   const project = GRAPHIC_PROJECTS.find((p) => p.slug === slug);
@@ -233,5 +234,13 @@ export default function GraphicProjectPage() {
         </div>
       </footer>
     </div>
+  );
+}
+
+export default function GraphicProjectPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+      <GraphicProjectContent />
+    </Suspense>
   );
 }
