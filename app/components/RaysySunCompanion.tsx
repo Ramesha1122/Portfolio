@@ -14,14 +14,14 @@ const INITIAL_MESSAGES: Message[] = [
   {
     id: "welcome-1",
     sender: "raysy",
-    text: "Hi! I’m RAYSY ☀️, a little sunbeam living in the corner of Hiruni’s portfolio. Ask me about her UI/UX work, code, or the story behind me!",
+    text: "Hi! I’m RAYSY ☀️, a little sunbeam living in the corner of Hiruni’s portfolio. Ask me about her UI/UX work, mobile/web builds, graphic design, or the story behind me!",
   },
 ];
 
 const QUICK_PROMPTS = [
   "Your story?",
   "Who is Hiruni?",
-  "Tell me about FailHub",
+  "Tell me about SLTB & Cashewly",
   "How to hire her?",
 ];
 
@@ -40,16 +40,29 @@ function getRaysyReply(input: string): string {
     return "In Sinhala, ‘Hiru’ (from Hiruni) means the Sun. So Hiruni is the Sun, and I’m RAYSY, the warm rays of light shining from it! I started as a tiny doodle during her early-morning design sessions before sunrise.";
   }
   if (q.includes("who") || q.includes("hiruni") || q.includes("about")) {
-    return "Hiruni Ramesha is a Design Engineer from Matara, Sri Lanka! She bridges Google-certified UI/UX design with React and Next.js frontend engineering, often fueled by hot tea before sunrise while I watch from the window.";
+    return "Hiruni Ramesha is a Design Engineer from Matara, Sri Lanka! She bridges Google-certified UI/UX design with React, Next.js, and mobile development, often fueled by hot tea before sunrise while I watch from the window.";
+  }
+  if (q.includes("sltb") || q.includes("parcel") || q.includes("bus")) {
+    return "SLTB Parcel System is a UI/UX and Mobile & Web Dev project digitizing intercity bus parcel logistics across 3 mobile roles using React Native, Node.js, and UX workflows.";
+  }
+  if (q.includes("cashewly") || q.includes("cashew")) {
+    return "Cashewly is both a UI/UX and Mobile & Web Dev project—a smart cashew commerce and B2B sourcing platform with storefront, flavor exploration, and box-building experiences in Next.js.";
   }
   if (q.includes("failhub")) {
-    return "FailHub is one of Hiruni’s favorite UX case studies. It’s a safe, stigma-free community platform where professionals share real workplace failures and lessons learned instead of just highlight reels.";
+    return "FailHub is one of Hiruni’s UI/UX case studies. It’s a safe, stigma-free community platform where professionals share real workplace failures and lessons learned instead of just highlight reels.";
   }
   if (q.includes("skynova") || q.includes("drone")) {
-    return "SkyNova Drone is an autonomous aerial solutions web platform Hiruni designed, focused on clean technical storytelling, clear product hierarchy, and modern dark-and-light UI contrast.";
+    return "SkyNova Drone is an autonomous aerial solutions web UI/UX case study focused on clean technical storytelling, clear product hierarchy, and modern contrast.";
   }
-  if (q.includes("japolic")) {
-    return "Japolic was a 3-day rapid design sprint where Hiruni crafted both the brand direction and product UI system from scratch!";
+  if (
+    q.includes("graphic") ||
+    q.includes("aurelia") ||
+    q.includes("pizza") ||
+    q.includes("poster") ||
+    q.includes("sri lanka") ||
+    q.includes("logo")
+  ) {
+    return "In Graphic Design, Hiruni created the Aurelia Logo Design (minimalist butterfly wordmark in Illustrator), the Delicious Pizza Poster campaign, and the Travel Sri Lanka Poster with a lotus-petal editorial layout.";
   }
   if (
     q.includes("project") ||
@@ -57,7 +70,7 @@ function getRaysyReply(input: string): string {
     q.includes("case stud") ||
     q.includes("portfolio")
   ) {
-    return "She’s crafted end-to-end UX case studies like FailHub, SkyNova Drone, and Japolic, plus brand packaging in Illustrator and full-stack Next.js web apps. Check the Work tab to explore them!";
+    return "Her current Work showcase spans UI/UX Design (SLTB Parcel System, Cashewly, FailHub, SkyNova Drone), Mobile & Web Dev (SLTB Parcel System, Cashewly), and Graphic Design (Aurelia Logo, Delicious Pizza Poster, Travel Sri Lanka Poster).";
   }
   if (
     q.includes("skill") ||
@@ -65,9 +78,10 @@ function getRaysyReply(input: string): string {
     q.includes("tech") ||
     q.includes("stack") ||
     q.includes("figma") ||
-    q.includes("react")
+    q.includes("react") ||
+    q.includes("next")
   ) {
-    return "In design: Figma (Auto Layout, design tokens & prototyping), Illustrator, Photoshop & Framer. In code: React, Next.js, TypeScript, Tailwind CSS & mobile app development!";
+    return "In design: Figma (Auto Layout, component systems & prototyping), Illustrator, Photoshop & Framer. In code: React, Next.js, TypeScript, Tailwind CSS, Node.js & mobile app development.";
   }
   if (
     q.includes("cert") ||
@@ -76,7 +90,7 @@ function getRaysyReply(input: string): string {
     q.includes("university") ||
     q.includes("kelaniya")
   ) {
-    return "Hiruni studied Information and Communication Technology at the University of Kelaniya, holds the Google UX Design Professional Certificate, and completed a 6-month UI/UX & Social Media internship at Coexin Brandcom.";
+    return "Hiruni studied Information and Communication Technology at the University of Kelaniya, holds the Google UX Design Certificate, and brings 6 months of prior internship experience.";
   }
   if (
     q.includes("hire") ||
@@ -86,13 +100,13 @@ function getRaysyReply(input: string): string {
     q.includes("freelance") ||
     q.includes("open")
   ) {
-    return "She’s currently open to UI/UX Designer, Product Designer, and Frontend or Design Engineer roles (remote or on-site)! Reach her at hiruniramesha8@gmail.com or via the Contact page.";
+    return "She’s open to UI/UX Designer, Product Designer, and Frontend or Design Engineer roles (remote or on-site)! Reach her at hiruniramesha8@gmail.com or via the Contact page.";
   }
   if (q.includes("hi") || q.includes("hello") || q.includes("hey")) {
-    return "Hey there! ☀️ Glad you clicked on me. Want to hear my story, Hiruni’s UX case studies, or how to get in touch?";
+    return "Hey there! ☀️ Glad you clicked on me. Want to hear my story, ask about SLTB Parcel System or Cashewly, or see how to get in touch?";
   }
 
-  return "Ooh, good question! While I’m just a small pocket sunbeam, you can explore all of Hiruni’s case studies in the Work section or drop her a message at hiruniramesha8@gmail.com. She replies fast!";
+  return "Ooh, good question! While I’m just a small pocket sunbeam, you can explore all of Hiruni’s current projects in the Work section or drop her a message at hiruniramesha8@gmail.com. She replies fast!";
 }
 
 function RaysySunFace({
@@ -104,7 +118,7 @@ function RaysySunFace({
   mini = false,
 }: {
   size?: number;
-  eyeOffset?: { x: number; y: number };
+  eyeOffset?: { x: number; y: 0 } | { x: number; y: number };
   isBlinking?: boolean;
   isThinking?: boolean;
   isHovered?: boolean;
