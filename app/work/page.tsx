@@ -11,13 +11,14 @@ import {
 import { ArrowUpRight, X } from "lucide-react";
 
 type Category = "ALL" | "UI/UX DESIGN" | "GRAPHIC DESIGN" | "MOBILE & WEB DEV";
+type ProjectCategory = Exclude<Category, "ALL">;
 
 interface Project {
   id: string;
   title: string;
   subtitle: string;
   year: string;
-  category: Exclude<Category, "ALL">;
+  categories: ProjectCategory[];
   industry: string;
   type: string;
   image: string;
@@ -32,7 +33,7 @@ const PROJECTS: Project[] = [
     title: "SLTB PARCEL SYSTEM",
     subtitle: "Digitizing Intercity Bus Parcel Logistics Across 3 Mobile Roles",
     year: "2026",
-    category: "MOBILE & WEB DEV",
+    categories: ["UI/UX DESIGN", "MOBILE & WEB DEV"],
     industry: "Public Transport & Logistics",
     type: "React Native, Node.js & UX",
     image: "/projects/sltb-parcel-cover.png",
@@ -43,9 +44,9 @@ const PROJECTS: Project[] = [
     title: "CASHEWLY",
     subtitle: "Smart Cashew Commerce & B2B Sourcing Platform",
     year: "2026",
-    category: "UI/UX DESIGN",
+    categories: ["UI/UX DESIGN", "MOBILE & WEB DEV"],
     industry: "Food & B2B Commerce",
-    type: "UX Case Study & Web UI",
+    type: "UX Case Study, Next.js & Web UI",
     image: "/images/cashewly/screen-home.png",
     href: "/work/cashewly",
   },
@@ -54,7 +55,7 @@ const PROJECTS: Project[] = [
     title: "FAILHUB",
     subtitle: "A Safe Space for Professional Failures",
     year: "2026",
-    category: "UI/UX DESIGN",
+    categories: ["UI/UX DESIGN"],
     industry: "Career & Community",
     type: "UX Case Study & App",
     image: "/projects/failhub-cover.png",
@@ -65,29 +66,18 @@ const PROJECTS: Project[] = [
     title: "SKYNOVA DRONE",
     subtitle: "Autonomous Aerial Solutions Platform",
     year: "2026",
-    category: "UI/UX DESIGN",
+    categories: ["UI/UX DESIGN"],
     industry: "Autonomous Tech",
     type: "Web UI/UX Design",
     image: "/projects/skynova-cover.png",
     href: "/work/skynova",
   },
   {
-    id: "japolic",
-    title: "JAPOLIC",
-    subtitle: "Brand Direction & Product UI System",
-    year: "2026",
-    category: "UI/UX DESIGN",
-    industry: "Consumer Brand",
-    type: "Brand & Product UI",
-    image: "/projects/japolic-cover.png",
-    href: "https://www.behance.net/hiruniramesha",
-  },
-  {
     id: "aurelia-logo",
     title: "AURELIA LOGO DESIGN",
     subtitle: "Minimalist Butterfly Wordmark & Brand Variations",
     year: "2026",
-    category: "GRAPHIC DESIGN",
+    categories: ["GRAPHIC DESIGN"],
     industry: "Brand Identity",
     type: "Logo Design & Adobe Illustrator",
     image: "/graphic/aurelia-logo.webp",
@@ -98,7 +88,7 @@ const PROJECTS: Project[] = [
     title: "DELICIOUS PIZZA POSTER",
     subtitle: "Vibrant Social Media & Food Marketing Campaign",
     year: "2026",
-    category: "GRAPHIC DESIGN",
+    categories: ["GRAPHIC DESIGN"],
     industry: "Food & Beverage",
     type: "Promotional Poster Design",
     image: "/graphic/pizza-poster.jpg",
@@ -109,7 +99,7 @@ const PROJECTS: Project[] = [
     title: "TRAVEL SRI LANKA POSTER",
     subtitle: "Destination Tourism & Lotus-Petal Editorial Layout",
     year: "2026",
-    category: "GRAPHIC DESIGN",
+    categories: ["GRAPHIC DESIGN"],
     industry: "Travel & Tourism",
     type: "Campaign Poster Design",
     image: "/graphic/travel-sri-lanka.jpg",
@@ -219,6 +209,16 @@ function ScrollReveal({
   );
 }
 
+function getDisplayCategory(
+  project: Project,
+  activeCategory: Category
+): string {
+  if (activeCategory !== "ALL" && project.categories.includes(activeCategory)) {
+    return activeCategory;
+  }
+  return project.categories.join(" • ");
+}
+
 export default function WorkPage() {
   const [activeCategory, setActiveCategory] = useState<Category>("ALL");
   const [selectedModalProject, setSelectedModalProject] =
@@ -235,7 +235,9 @@ export default function WorkPage() {
   const filteredProjects =
     activeCategory === "ALL"
       ? PROJECTS
-      : PROJECTS.filter((project) => project.category === activeCategory);
+      : PROJECTS.filter((project) =>
+          project.categories.includes(activeCategory)
+        );
 
   const featuredProject = filteredProjects[0];
   const splitRowProjects = filteredProjects.slice(1, 3);
@@ -498,12 +500,12 @@ export default function WorkPage() {
                       <p className="mt-2 text-sm sm:text-base text-white/85 font-normal">
                         {featuredProject.subtitle}
                       </p>
-                      <div className="mt-3 flex items-center gap-3">
+                      <div className="mt-3 flex flex-wrap items-center gap-3">
                         <span className="text-base sm:text-lg font-semibold text-white/95">
                           {featuredProject.year}
                         </span>
                         <span className="px-3 py-1 bg-white text-[#111111] text-[11px] font-bold uppercase tracking-wider rounded-sm">
-                          {featuredProject.category}
+                          {getDisplayCategory(featuredProject, activeCategory)}
                         </span>
                       </div>
                     </div>
@@ -545,7 +547,7 @@ export default function WorkPage() {
                                 {project.year}
                               </p>
                               <span className="mt-2.5 inline-block px-2.5 py-1 bg-gray-200/80 text-gray-700 text-[11px] font-semibold uppercase tracking-wider rounded-sm">
-                                {project.category}
+                                {getDisplayCategory(project, activeCategory)}
                               </span>
                             </div>
 
@@ -652,7 +654,7 @@ export default function WorkPage() {
                                 {project.year}
                               </p>
                               <span className="mt-2 inline-block px-2.5 py-1 bg-gray-200/80 text-gray-700 text-[11px] font-semibold uppercase tracking-wider rounded-sm">
-                                {project.category}
+                                {getDisplayCategory(project, activeCategory)}
                               </span>
                             </div>
 
@@ -731,7 +733,7 @@ export default function WorkPage() {
               <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-gray-100">
                 <div>
                   <span className="inline-block px-2.5 py-0.5 rounded-sm bg-[#003366]/10 text-[#003366] text-[10px] font-bold uppercase tracking-wider mb-1.5">
-                    {selectedModalProject.category} •{" "}
+                    {selectedModalProject.categories.join(" • ")} •{" "}
                     {selectedModalProject.year}
                   </span>
                   <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#111111]">
