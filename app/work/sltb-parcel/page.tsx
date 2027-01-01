@@ -268,6 +268,29 @@ const UX_LAWS = [
   },
 ];
 
+const MANUAL_PROBLEMS = [
+  {
+    num: "01",
+    title: "Paper Slips & Disputes",
+    desc: "Handwritten receipts can fade, get lost, or cause handover disagreements.",
+  },
+  {
+    num: "02",
+    title: "Zero Live Visibility",
+    desc: "Senders and receivers cannot see if a parcel is loaded, in transit, or delayed.",
+  },
+  {
+    num: "03",
+    title: "Depot Storage Bottlenecks",
+    desc: "Unorganized racks slow down counter lookup during peak bus stand hours.",
+  },
+  {
+    num: "04",
+    title: "Manual Return Tracking",
+    desc: "Unclaimed parcels after 3 days lack automated return-bus coordination.",
+  },
+];
+
 interface AppScreenItem {
   shortLabel: string;
   title: string;
@@ -331,7 +354,6 @@ const CUSTOMER_APP: RoleAppData = {
     },
   ],
   screens: [
-    // Row 1
     {
       shortLabel: "Splash Screen",
       title: "01 — Splash Screen",
@@ -356,7 +378,6 @@ const CUSTOMER_APP: RoleAppData = {
       src: "/images/sltb/customer-home.jpg",
       desc: "Live tracking highlight card, Book/Track shortcuts, and quick status summary.",
     },
-    // Row 2
     {
       shortLabel: "Parcel Detail",
       title: "05 — Parcel Details & Booking",
@@ -381,7 +402,6 @@ const CUSTOMER_APP: RoleAppData = {
       src: "/images/sltb/customer-track.jpg",
       desc: "Real-time delivery timeline from Booked to Delivered, including Unclaimed and Returned states.",
     },
-    // Row 3
     {
       shortLabel: "Confirmation",
       title: "09 — Booking Confirmed & QR",
@@ -406,7 +426,6 @@ const CUSTOMER_APP: RoleAppData = {
       src: "/images/sltb/customer-history.jpg",
       desc: "Tabbed overview of active and past deliveries with live tracking and Call Driver actions.",
     },
-    // Row 4
     {
       shortLabel: "Log out",
       title: "13 — Logout Confirmation",
@@ -460,7 +479,6 @@ const CONDUCTOR_APP: RoleAppData = {
     },
   ],
   screens: [
-    // Row 1: Onboarding & Home
     {
       shortLabel: "Splash Screen",
       title: "01 — Splash Screen",
@@ -485,7 +503,6 @@ const CONDUCTOR_APP: RoleAppData = {
       src: "/images/sltb/conductor-home.png",
       desc: "Live route progress (Colombo → Matara), loaded parcel bar (8/12), Scan Now action, and quick shortcuts.",
     },
-    // Row 2: Loading, Parcels, Route & Delivery
     {
       shortLabel: "Load Parcels (Scan)",
       title: "05 — Scan & Load Parcels",
@@ -510,7 +527,6 @@ const CONDUCTOR_APP: RoleAppData = {
       src: "/images/sltb/conductor-delivery-scan.png",
       desc: "QR scanner for delivery handover with Simulate Scan and Enter Delivery PIN options.",
     },
-    // Row 3: Delivery Verification
     {
       shortLabel: "Delivery Details",
       title: "09 — Delivery & COD Verification",
@@ -564,7 +580,6 @@ const COUNTER_APP: RoleAppData = {
     },
   ],
   screens: [
-    // Row 1: Onboarding & Dashboard
     {
       shortLabel: "Splash Screen",
       title: "01 — Splash Screen",
@@ -589,7 +604,6 @@ const COUNTER_APP: RoleAppData = {
       src: "/images/sltb/counter-dashboard.png",
       desc: "Matara Counter dashboard showing Today's Activity (24 received, 12 ready, 8 unclaimed, 3 returning), Quick Actions, and Return Parcel alerts.",
     },
-    // Row 2: Intake, Storage, Unclaimed & Delivery Scan
     {
       shortLabel: "Receive Parcels",
       title: "05 — Incoming Parcel QR Intake",
@@ -614,7 +628,6 @@ const COUNTER_APP: RoleAppData = {
       src: "/images/sltb/counter-delivery-scan.png",
       desc: "QR scanner for receiver collection at the counter with manual Parcel ID input.",
     },
-    // Row 3: Payment, Completion & Return Flow
     {
       shortLabel: "COD Verification",
       title: "09 — Cash on Delivery Check",
@@ -1651,7 +1664,7 @@ export default function SltbParcelCaseStudy() {
             <strong>03 — Counter Staff</strong>.
           </p>
 
-          <div className="p-5 rounded-2xl bg-[#FAF7F7] border border-[#E8DCDC] space-y-4">
+          <div className="p-5 rounded-2xl bg-[#FAF7F7] border border-[#E8DCDC] space-y-5">
             <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
               SUB-TOPIC • EXISTING MANUAL WORKFLOW &amp; CHALLENGES
             </p>
@@ -1677,6 +1690,34 @@ export default function SltbParcelCaseStudy() {
                 </div>
               ))}
             </div>
+
+            {/* Key Problems in Existing Manual Workflow */}
+            <div className="pt-1 space-y-2.5">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#7F1D1D]">
+                CORE PROBLEMS IDENTIFIED
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {MANUAL_PROBLEMS.map((prob) => (
+                  <div
+                    key={prob.num}
+                    className="p-3.5 rounded-2xl bg-white border border-[#E8DCDC] flex items-start gap-3"
+                  >
+                    <span className="px-2 py-0.5 rounded-md bg-[#7F1D1D] text-white text-[10px] font-bold shrink-0 mt-0.5">
+                      {prob.num}
+                    </span>
+                    <div>
+                      <h3 className="text-xs font-bold text-[#111111]">
+                        {prob.title}
+                      </h3>
+                      <p className="mt-0.5 text-[11px] text-gray-600 leading-relaxed">
+                        {prob.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             <p className="pl-3 border-l-2 border-[#7F1D1D] text-xs text-gray-600">
               <strong>Alternative Path:</strong> Receiver Unavailable → Counter
               / Depot → Parcel Storage → Manual Return Process
@@ -2060,18 +2101,29 @@ export default function SltbParcelCaseStudy() {
 
             <div className="rounded-3xl overflow-hidden border border-[#E8DCDC] bg-[#1A1414] shadow-[0_16px_40px_rgba(127,29,29,0.12)] aspect-video w-full">
               <iframe
+                src="https://player.vimeo.com/video/1259042272?badge=0&autopause=0&player_id=0&app_id=58479"
                 className="w-full h-full border-0"
-                src="https://www.youtube.com/embed/fyUJZwrZzsQ?rel=0"
-                title="SLTB Parcel Delivery App Demo"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
                 allowFullScreen
+                loading="lazy"
+                title="SLTB Parcel Delivery App Demo"
               />
             </div>
-            <p className="pl-3.5 border-l-2 border-[#7F1D1D] text-xs text-gray-500">
-              End-to-end development walkthrough demonstrating parcel booking,
-              QR generation, conductor camera scanning, and depot counter
-              handover.
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-2 pl-3.5 border-l-2 border-[#7F1D1D]">
+              <p className="text-xs text-gray-500">
+                End-to-end development walkthrough demonstrating parcel booking,
+                QR generation, conductor camera scanning, and depot counter
+                handover.
+              </p>
+              <a
+                href="https://vimeo.com/1259042272?share=copy&fl=sv&fe=ci"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-bold text-[#7F1D1D] hover:underline shrink-0"
+              >
+                Watch on Vimeo ↗
+              </a>
+            </div>
           </div>
 
           <div className="space-y-5">

@@ -10,7 +10,7 @@ import {
 } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 
-type Category = "ALL" | "UI/UX DESIGN" | "GRAPHIC DESIGN" | "FRONTEND & CODE";
+type Category = "ALL" | "UI/UX DESIGN" | "GRAPHIC DESIGN" | "MOBILE & WEB DEV";
 
 interface Project {
   id: string;
@@ -32,22 +32,22 @@ const PROJECTS: Project[] = [
     title: "SLTB PARCEL SYSTEM",
     subtitle: "Digitizing Intercity Bus Parcel Logistics Across 3 Mobile Roles",
     year: "2026",
-    category: "FRONTEND & CODE",
+    category: "MOBILE & WEB DEV",
     industry: "Public Transport & Logistics",
     type: "React Native, Node.js & UX",
     image: "/projects/sltb-parcel-cover.png",
     href: "/work/sltb-parcel",
   },
   {
-    id: "moodbite",
-    title: "MOODBITE",
-    subtitle: "Playful “What Should I Eat Today?” Interactive Food Spinner",
+    id: "cashewly",
+    title: "CASHEWLY",
+    subtitle: "Smart Cashew Commerce & B2B Sourcing Platform",
     year: "2026",
     category: "UI/UX DESIGN",
-    industry: "Consumer & Lifestyle",
-    type: "Interactive Micro-App",
-    image: "/projects/moodbite-cover.png",
-    href: "/work/moodbite",
+    industry: "Food & B2B Commerce",
+    type: "UX Case Study & Web UI",
+    image: "/images/cashewly/screen-home.png",
+    href: "/work/cashewly",
   },
   {
     id: "failhub",
@@ -81,17 +81,6 @@ const PROJECTS: Project[] = [
     type: "Brand & Product UI",
     image: "/projects/japolic-cover.png",
     href: "https://www.behance.net/hiruniramesha",
-  },
-  {
-    id: "portfolio-v1",
-    title: "DESIGN ENGINEER PORTFOLIO",
-    subtitle: "Design-to-Code Personal Web System",
-    year: "2026",
-    category: "FRONTEND & CODE",
-    industry: "Design Engineering",
-    type: "Next.js & Tailwind",
-    image: "/projects/portfolio-cover.png",
-    href: "https://github.com/Ramesha1122",
   },
   {
     id: "aurelia-logo",
@@ -132,7 +121,7 @@ const CATEGORIES: Category[] = [
   "ALL",
   "UI/UX DESIGN",
   "GRAPHIC DESIGN",
-  "FRONTEND & CODE",
+  "MOBILE & WEB DEV",
 ];
 
 // 1. Masked Kinetic Headline Reveal
@@ -252,10 +241,7 @@ export default function WorkPage() {
   const splitRowProjects = filteredProjects.slice(1, 3);
   const gridProjects = filteredProjects.slice(3);
 
-  const handleProjectClick = (
-    e: React.MouseEvent,
-    project: Project
-  ) => {
+  const handleProjectClick = (e: React.MouseEvent, project: Project) => {
     if (project.description) {
       e.preventDefault();
       setSelectedModalProject(project);
@@ -384,7 +370,11 @@ export default function WorkPage() {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: 0.55,
+              delay: 0.05,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="inline-flex items-center gap-2 mb-3"
           >
             <span className="w-2 h-2 rounded-full bg-[#003366] animate-pulse" />
@@ -402,14 +392,18 @@ export default function WorkPage() {
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: 0.65,
+              delay: 0.22,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="mt-4 text-[15px] sm:text-[16px] leading-[1.6] text-gray-500 max-w-[460px]"
           >
             <strong className="font-semibold text-[#111111]">
               Design Engineer
             </strong>{" "}
-            (UI/UX &amp; Frontend) In Sri Lanka. Turning Complex Challenges Into
-            Simple Digital Solutions.
+            (UI/UX, Mobile &amp; Frontend) In Sri Lanka. Turning Complex
+            Challenges Into Simple Digital Solutions.
           </motion.p>
         </div>
       </motion.header>
@@ -479,7 +473,6 @@ export default function WorkPage() {
                     }
                     className="group block relative w-full h-[460px] sm:h-[560px] lg:h-[620px] overflow-hidden rounded-2xl bg-[#D8D7D3] border border-gray-200/80 active:scale-[0.995] transition-transform duration-200"
                   >
-                    {/* Full-Bleed Cover Image */}
                     <img
                       src={featuredProject.image}
                       alt={featuredProject.title}
@@ -489,16 +482,15 @@ export default function WorkPage() {
                       className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
 
-                    {/* Subtle Bottom Vignette for Crisp White Text */}
                     <div className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none" />
 
-                    {/* Top-Right Hover Pill */}
                     <div className="absolute top-6 right-6 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111111]/80 backdrop-blur-md text-white text-[12px] font-medium tracking-wide opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-                      <span>{featuredProject.description ? "Preview" : "View"}</span>
+                      <span>
+                        {featuredProject.description ? "Preview" : "View"}
+                      </span>
                       <ArrowUpRight className="w-4 h-4 stroke-[2]" />
                     </div>
 
-                    {/* Bottom-Left Overlay Title, Subtitle, Year & Pill */}
                     <div className="absolute bottom-7 left-7 sm:bottom-10 sm:left-10 text-white z-10">
                       <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] uppercase leading-none">
                         {featuredProject.title}
@@ -528,7 +520,6 @@ export default function WorkPage() {
                     return (
                       <ScrollReveal key={project.id} delay={idx * 0.08}>
                         <article className="py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch group">
-                          {/* Left Column */}
                           <div className="lg:col-span-6 flex flex-col justify-between pr-0 lg:pr-8">
                             <div>
                               <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] uppercase text-[#111111] group-hover:text-[#003366] transition-colors">
@@ -558,7 +549,6 @@ export default function WorkPage() {
                               </span>
                             </div>
 
-                            {/* Bottom Metadata Columns */}
                             <div className="mt-10 pt-4 flex items-center gap-12 text-xs">
                               <div>
                                 <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400">
@@ -579,7 +569,6 @@ export default function WorkPage() {
                             </div>
                           </div>
 
-                          {/* Right Column: Clean Image Card */}
                           <div className="lg:col-span-6">
                             <Link
                               href={project.href}
@@ -739,11 +728,11 @@ export default function WorkPage() {
               onClick={(e) => e.stopPropagation()}
               className="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-gray-100 cursor-default"
             >
-              {/* Modal Header */}
               <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-gray-100">
                 <div>
                   <span className="inline-block px-2.5 py-0.5 rounded-sm bg-[#003366]/10 text-[#003366] text-[10px] font-bold uppercase tracking-wider mb-1.5">
-                    {selectedModalProject.category} • {selectedModalProject.year}
+                    {selectedModalProject.category} •{" "}
+                    {selectedModalProject.year}
                   </span>
                   <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#111111]">
                     {selectedModalProject.title}
@@ -762,7 +751,6 @@ export default function WorkPage() {
                 </button>
               </div>
 
-              {/* Modal Image */}
               <div className="max-h-[60vh] overflow-auto bg-[#FAFAFA] flex items-center justify-center p-4 sm:p-6">
                 <img
                   src={selectedModalProject.image}
@@ -771,7 +759,6 @@ export default function WorkPage() {
                 />
               </div>
 
-              {/* Modal Description */}
               <div className="px-6 py-5 border-t border-gray-100 bg-white">
                 <p className="text-sm sm:text-[15px] text-gray-600 leading-relaxed">
                   {selectedModalProject.description}
