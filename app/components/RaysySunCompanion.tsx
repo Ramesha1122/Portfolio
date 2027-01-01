@@ -21,7 +21,7 @@ const INITIAL_MESSAGES: Message[] = [
 const QUICK_PROMPTS = [
   "Your story?",
   "Who is Hiruni?",
-  "Tell me about SLTB & Cashewly",
+  "Tell me about FailHub",
   "How to hire her?",
 ];
 
@@ -49,7 +49,7 @@ function getRaysyReply(input: string): string {
     return "Cashewly is both a UI/UX and Mobile & Web Dev project—a smart cashew commerce and B2B sourcing platform with storefront, flavor exploration, and box-building experiences in Next.js.";
   }
   if (q.includes("failhub")) {
-    return "FailHub is one of Hiruni’s UI/UX case studies. It’s a safe, stigma-free community platform where professionals share real workplace failures and lessons learned instead of just highlight reels.";
+    return "FailHub is Hiruni’s UX case study designing a safe, stigma-free space for professionals to share real career failures and lessons learned—not just highlight reels. It features a home dashboard, a 'Where I'm Stuck?' post flow (with privacy and category controls), and a Mentors space, built around personas like Alex Johnson and Sarah Thompson. You can read it on Behance: https://www.behance.net/gallery/247438915/Failhub-A-Safe-Space-for-Professional-Failures";
   }
   if (q.includes("skynova") || q.includes("drone")) {
     return "SkyNova Drone is an autonomous aerial solutions web UI/UX case study focused on clean technical storytelling, clear product hierarchy, and modern contrast.";
@@ -103,7 +103,7 @@ function getRaysyReply(input: string): string {
     return "She’s open to UI/UX Designer, Product Designer, and Frontend or Design Engineer roles (remote or on-site)! Reach her at hiruniramesha8@gmail.com or via the Contact page.";
   }
   if (q.includes("hi") || q.includes("hello") || q.includes("hey")) {
-    return "Hey there! ☀️ Glad you clicked on me. Want to hear my story, ask about SLTB Parcel System or Cashewly, or see how to get in touch?";
+    return "Hey there! ☀️ Glad you clicked on me. Want to hear my story, ask about FailHub or SLTB Parcel System, or see how to get in touch?";
   }
 
   return "Ooh, good question! While I’m just a small pocket sunbeam, you can explore all of Hiruni’s current projects in the Work section or drop her a message at hiruniramesha8@gmail.com. She replies fast!";
@@ -118,7 +118,7 @@ function RaysySunFace({
   mini = false,
 }: {
   size?: number;
-  eyeOffset?: { x: number; y: 0 } | { x: number; y: number };
+  eyeOffset?: { x: number; y: number };
   isBlinking?: boolean;
   isThinking?: boolean;
   isHovered?: boolean;
