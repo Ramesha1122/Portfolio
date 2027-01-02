@@ -890,6 +890,9 @@ function AeroCuteDrone({
   );
 }
 
+const SKY_NOVA_DESIGN_URL =
+  "https://www.figma.com/design/W2GG9V5QBTJ9OsTlpaZRLK/SkyNova?node-id=3-4&t=uqg4anDOprb585p0-1";
+
 const SKY_NOVA_PROTOTYPE_URL =
   "https://www.figma.com/proto/W2GG9V5QBTJ9OsTlpaZRLK/SkyNova?node-id=105-13&t=rCF1N33nDfnFi1f3-1&scaling=scale-down&content-scaling=fixed&page-id=3%3A4&starting-point-node-id=55%3A490";
 
@@ -1107,15 +1110,27 @@ export default function SkyNovaCaseStudy() {
           Back to Selected Work
         </Link>
 
-        <a
-          href={SKY_NOVA_PROTOTYPE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-xs font-bold text-[#0B3B68] hover:underline"
-        >
-          <span>Figma Prototype</span>
-          <ArrowUpRight className="w-3.5 h-3.5" />
-        </a>
+        <div className="flex items-center gap-4">
+          <a
+            href={SKY_NOVA_DESIGN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#0B3B68] hover:underline"
+          >
+            <span>Figma Design</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+
+          <a
+            href={SKY_NOVA_PROTOTYPE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#0B3B68] hover:underline"
+          >
+            <span>Figma Prototype</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+        </div>
       </div>
 
       <header className="max-w-3xl mx-auto px-6 pt-2 pb-14">

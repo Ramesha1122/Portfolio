@@ -587,6 +587,9 @@ function PixieGuideCharacter({
 const FIGMA_PROTOTYPE_URL =
   "https://www.figma.com/proto/0bF2jPsTtAtuLNC5lXd4A1/Failhub-New-Version?node-id=1-12&t=RppudulH1sqgh2u9-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A12";
 
+const FIGMA_DESIGN_URL =
+  "https://www.figma.com/design/0bF2jPsTtAtuLNC5lXd4A1/Failhub-New-Version?node-id=0-1&t=uqg4anDOprb585p0-1";
+
 // Modern Figma Embed URL format (scales down 1440x1024 cleanly without clipping bottom elements)
 const FIGMA_EMBED_SRC =
   "https://embed.figma.com/proto/0bF2jPsTtAtuLNC5lXd4A1/Failhub-New-Version?node-id=1-12&starting-point-node-id=1%3A12&scaling=scale-down&page-id=0%3A1&embed-host=share&hide-ui=1";
@@ -771,15 +774,26 @@ export default function FailHubCaseStudy() {
           Back to Selected Work
         </Link>
 
-        <a
-          href={FIGMA_PROTOTYPE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-xs font-bold text-[#003366] hover:underline"
-        >
-          <span>Figma Prototype</span>
-          <ArrowUpRight className="w-3.5 h-3.5" />
-        </a>
+        <div className="flex items-center gap-4">
+          <a
+            href={FIGMA_DESIGN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-gray-600 hover:text-[#003366] transition-colors"
+          >
+            <span>Figma File</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+          <a
+            href={FIGMA_PROTOTYPE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#003366] hover:underline"
+          >
+            <span>Figma Prototype</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+        </div>
       </div>
 
       {/* Editorial Hero Header */}

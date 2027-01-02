@@ -26,9 +26,10 @@ interface StoryStep {
   mascotLine: string;
 }
 
+const FIGMA_DESIGN_URL =
+  "https://www.figma.com/design/yT85YrR5EPifx8RQHfHl3X/Cashewly-new-design?node-id=0-1&t=Idp13kaj9zmAMCLA-1";
 const GITHUB_REPO_URL = "https://github.com/Ramesha1122/Cashewly";
 const LIVE_SITE_URL = "https://cashewly.vercel.app/";
-const YOUTUBE_DEMO_URL = "https://youtu.be/rQM70-af3ic";
 const YOUTUBE_EMBED_URL = "https://www.youtube.com/embed/rQM70-af3ic";
 const LIVE_VIDEO_SRC = "/videos/cashewly-live-demo.mp4";
 
@@ -587,21 +588,21 @@ export default function CashewlyCaseStudy() {
 
         <div className="flex flex-wrap items-center gap-4 text-xs font-bold">
           <a
+            href={FIGMA_DESIGN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-[#000000] hover:text-[#144E04]"
+          >
+            <span>Figma Design</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+          <a
             href={GITHUB_REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-[#000000] hover:text-[#144E04]"
           >
             <span>GitHub Repo</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
-          <a
-            href={YOUTUBE_DEMO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[#000000] hover:text-[#144E04]"
-          >
-            <span>YouTube</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
           <a
@@ -658,15 +659,6 @@ export default function CashewlyCaseStudy() {
                 <PlayCircle className="w-3.5 h-3.5" />
                 <span>Video</span>
               </button>
-              <a
-                href={LIVE_SITE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 px-3.5 py-1 rounded-full text-[#2B1F1B] hover:text-[#144E04] transition-colors"
-              >
-                <span>Live Site</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
             </div>
           </div>
         </div>

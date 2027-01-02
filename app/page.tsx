@@ -287,7 +287,7 @@ export default function HomePage() {
                   <Magnetic strength={0.18}>
                     <a
                       href="/resume.pdf"
-                      download
+                      download="Hiruni-Ramesha-CV.pdf"
                       className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-[#111111] border border-gray-200 text-[14px] font-medium hover:border-[#003366] hover:text-[#003366] active:scale-[0.98] transition-all"
                     >
                       <Download className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" />
@@ -353,7 +353,7 @@ export default function HomePage() {
                   className="block w-full h-auto max-h-[560px] lg:max-h-[calc(100vh-145px)] object-contain object-bottom select-none"
                 />
 
-                {/* Bottom Floating Badge */}
+                {/* Bottom Floating Badge (Mobile & Dev nudged slightly up) */}
                 <motion.div
                   initial={{ opacity: 0, y: 18, scale: 0.96 }}
                   animate={{
@@ -371,14 +371,14 @@ export default function HomePage() {
                       delay: 1.0,
                     },
                   }}
-                  className="hidden sm:flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/95 backdrop-blur border border-gray-200/80 shadow-[0_10px_28px_rgba(0,51,102,0.08)] absolute bottom-5 right-2 lg:right-4 z-20"
+                  className="hidden sm:flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/95 backdrop-blur border border-gray-200/80 shadow-[0_10px_28px_rgba(0,51,102,0.08)] absolute bottom-12 lg:bottom-14 right-2 lg:right-4 z-20"
                 >
                   <div className="w-9 h-9 rounded-xl bg-[#003366] text-white flex items-center justify-center shrink-0">
                     <Code2 className="w-4 h-4" />
                   </div>
                   <div>
                     <p className="text-[12px] font-bold text-[#111111] leading-tight">
-                      Web &amp; Mobile Dev
+                      Mobile &amp; Dev
                     </p>
                     <p className="text-[11px] text-gray-500 mt-0.5">
                       React • Next.js • Mobile Apps
@@ -434,5 +434,4 @@ export default function HomePage() {
       </motion.div>
     </div>
   );
-  
 }

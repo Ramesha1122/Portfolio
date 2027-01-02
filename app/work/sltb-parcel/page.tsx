@@ -80,6 +80,9 @@ function getFigmaEmbedUrl(shareUrl: string): string | null {
   )}&hide-ui=1`;
 }
 
+const FIGMA_DESIGN_URL =
+  "https://www.figma.com/design/6LbFI3kR6irl7wV2lowF0c/SLTB-Cargo?m=auto&t=Idp13kaj9zmAMCLA-6";
+
 interface StoryStep {
   id: string;
   badge: string;
@@ -302,6 +305,7 @@ interface RoleAppData {
   badge: string;
   title: string;
   figmaFileName: string;
+  figmaDesignUrl: string;
   /** Paste your Figma Prototype Share URL here — it will auto-embed directly! */
   figmaUrl: string;
   subtitle: string;
@@ -315,6 +319,7 @@ const CUSTOMER_APP: RoleAppData = {
   badge: "APP 01 — CUSTOMER MOBILE APPLICATION",
   title: "Customer Mobile Application",
   figmaFileName: "SLTB Parcel — Customer App",
+  figmaDesignUrl: FIGMA_DESIGN_URL,
   figmaUrl:
     "https://www.figma.com/proto/6LbFI3kR6irl7wV2lowF0c/SLTB-Cargo?node-id=552-1011&t=Z00lHKxbZGoo4Fc7-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=552%3A1011",
   subtitle:
@@ -440,6 +445,7 @@ const CONDUCTOR_APP: RoleAppData = {
   badge: "APP 02 — BUS CONDUCTOR MOBILE APPLICATION",
   title: "Bus Conductor Mobile Application",
   figmaFileName: "SLTB Parcel — Bus Conductor App",
+  figmaDesignUrl: FIGMA_DESIGN_URL,
   figmaUrl:
     "https://www.figma.com/proto/6LbFI3kR6irl7wV2lowF0c/SLTB-Cargo?node-id=608-831&t=67qfZipnwwb4wvwv-1&scaling=scale-down&content-scaling=fixed&page-id=23%3A1433&starting-point-node-id=608%3A831&show-proto-sidebar=1",
   subtitle:
@@ -541,6 +547,7 @@ const COUNTER_APP: RoleAppData = {
   badge: "APP 03 — COUNTER STAFF MOBILE APPLICATION",
   title: "Counter Staff Mobile Application",
   figmaFileName: "SLTB Parcel — Counter Staff App",
+  figmaDesignUrl: FIGMA_DESIGN_URL,
   figmaUrl:
     "https://www.figma.com/proto/6LbFI3kR6irl7wV2lowF0c/SLTB-Cargo?node-id=655-1064&t=Zfyi537BA1rPJSQk-1&scaling=scale-down&content-scaling=fixed&page-id=198%3A428&starting-point-node-id=655%3A1064&show-proto-sidebar=1",
   subtitle:
@@ -968,9 +975,11 @@ function TallMobileScreenCard({
 /** Real Interactive Figma Prototype Embed (Enlarged Height) */
 function FigmaPrototypeEmbed({
   figmaFileName,
+  figmaDesignUrl,
   figmaUrl,
 }: {
   figmaFileName: string;
+  figmaDesignUrl: string;
   figmaUrl: string;
 }) {
   const embedUrl = getFigmaEmbedUrl(figmaUrl);
@@ -1011,14 +1020,24 @@ function FigmaPrototypeEmbed({
           </span>
         </div>
 
-        <a
-          href={figmaUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-xs font-semibold text-gray-500 hover:text-[#7F1D1D] transition-colors shrink-0"
-        >
-          Open in Figma ↗
-        </a>
+        <div className="flex items-center gap-4 shrink-0">
+          <a
+            href={figmaDesignUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-semibold text-gray-500 hover:text-[#7F1D1D] transition-colors"
+          >
+            Design File ↗
+          </a>
+          <a
+            href={figmaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-semibold text-[#7F1D1D] hover:underline transition-colors"
+          >
+            Open Prototype ↗
+          </a>
+        </div>
       </div>
     </div>
   );
@@ -1193,6 +1212,7 @@ function RoleAppShowcaseSection({
 
         <FigmaPrototypeEmbed
           figmaFileName={data.figmaFileName}
+          figmaDesignUrl={data.figmaDesignUrl}
           figmaUrl={data.figmaUrl}
         />
       </div>
