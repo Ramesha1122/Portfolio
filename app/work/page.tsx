@@ -10,7 +10,12 @@ import {
 } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 
-type Category = "ALL" | "UI/UX DESIGN" | "GRAPHIC DESIGN" | "MOBILE & WEB DEV";
+type Category =
+  | "ALL"
+  | "UI/UX DESIGN"
+  | "GRAPHIC DESIGN"
+  | "MOBILE & WEB DEV"
+  | "EXPLORATION";
 type ProjectCategory = Exclude<Category, "ALL">;
 
 interface Project {
@@ -105,6 +110,17 @@ const PROJECTS: Project[] = [
     image: "/graphic/travel-sri-lanka.jpg",
     href: "/work/travel-sri-lanka",
   },
+  {
+    id: "raysy-story",
+    title: "THE STORY OF RAYSY",
+    subtitle: "An Exploration in Playful AI Companion",
+    year: "2026",
+    categories: ["EXPLORATION"],
+    industry: "Interactive Design & Motion",
+    type: "Framer Motion, React & Micro-UX",
+    image: "/projects/raysy-cover.png",
+    href: "/work/raysy",
+  },
 ];
 
 const CATEGORIES: Category[] = [
@@ -112,6 +128,7 @@ const CATEGORIES: Category[] = [
   "UI/UX DESIGN",
   "GRAPHIC DESIGN",
   "MOBILE & WEB DEV",
+  "EXPLORATION",
 ];
 
 // 1. Masked Kinetic Headline Reveal
@@ -707,7 +724,7 @@ export default function WorkPage() {
           </Magnetic>
 
           <p className="mt-10 text-[14px] text-gray-500">
-            © 2026 Hiruni Ramesha. Matara, Sri Lanka.
+            © 2027 Hiruni Ramesha. Matara, Sri Lanka.
           </p>
         </div>
       </footer>

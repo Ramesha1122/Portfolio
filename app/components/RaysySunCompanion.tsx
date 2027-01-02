@@ -21,31 +21,24 @@ const INITIAL_MESSAGES: Message[] = [
 const QUICK_PROMPTS = [
   "Your story?",
   "Who is Hiruni?",
-  "Tell me about FailHub",
+  "Tell me about SLTB & Cashewly",
   "How to hire her?",
 ];
 
 function getRaysyReply(input: string): string {
   const q = input.toLowerCase();
 
-  if (
-    q.includes("you") ||
-    q.includes("raysy") ||
-    q.includes("sun") ||
-    q.includes("story") ||
-    q.includes("born") ||
-    q.includes("name") ||
-    q.includes("meaning")
-  ) {
-    return "In Sinhala, ‘Hiru’ (from Hiruni) means the Sun. So Hiruni is the Sun, and I’m RAYSY, the warm rays of light shining from it! I started as a tiny doodle during her early-morning design sessions before sunrise.";
+  const asksSltb =
+    q.includes("sltb") || q.includes("parcel") || q.includes("bus");
+  const asksCashewly = q.includes("cashewly") || q.includes("cashew");
+
+  if (asksSltb && asksCashewly) {
+    return "SLTB Parcel System digitizes intercity bus parcel logistics across 3 mobile roles (React Native, Node.js & UX), while Cashewly is a Next.js commerce & B2B sourcing platform with flavor exploration and box-building flows.";
   }
-  if (q.includes("who") || q.includes("hiruni") || q.includes("about")) {
-    return "Hiruni Ramesha is a Design Engineer from Matara, Sri Lanka! She bridges Google-certified UI/UX design with React, Next.js, and mobile development, often fueled by hot tea before sunrise while I watch from the window.";
-  }
-  if (q.includes("sltb") || q.includes("parcel") || q.includes("bus")) {
+  if (asksSltb) {
     return "SLTB Parcel System is a UI/UX and Mobile & Web Dev project digitizing intercity bus parcel logistics across 3 mobile roles using React Native, Node.js, and UX workflows.";
   }
-  if (q.includes("cashewly") || q.includes("cashew")) {
+  if (asksCashewly) {
     return "Cashewly is both a UI/UX and Mobile & Web Dev project—a smart cashew commerce and B2B sourcing platform with storefront, flavor exploration, and box-building experiences in Next.js.";
   }
   if (q.includes("failhub")) {
@@ -63,6 +56,20 @@ function getRaysyReply(input: string): string {
     q.includes("logo")
   ) {
     return "In Graphic Design, Hiruni created the Aurelia Logo Design (minimalist butterfly wordmark in Illustrator), the Delicious Pizza Poster campaign, and the Travel Sri Lanka Poster with a lotus-petal editorial layout.";
+  }
+  if (
+    q.includes("you") ||
+    q.includes("raysy") ||
+    q.includes("sun") ||
+    q.includes("story") ||
+    q.includes("born") ||
+    q.includes("name") ||
+    q.includes("meaning")
+  ) {
+    return "In Sinhala, ‘Hiru’ (from Hiruni) means the Sun. So Hiruni is the Sun, and I’m RAYSY, the warm rays of light shining from it! I started as a tiny doodle during her early-morning design sessions before sunrise.";
+  }
+  if (q.includes("who") || q.includes("hiruni") || q.includes("about her")) {
+    return "Hiruni Ramesha is a Design Engineer from Matara, Sri Lanka! She bridges Google-certified UI/UX design with React, Next.js, and mobile development, often fueled by hot tea before sunrise while I watch from the window.";
   }
   if (
     q.includes("project") ||
